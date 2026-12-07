@@ -1,0 +1,38 @@
+[gd_scene format=3 uid="uid://iwfdxtl6wc8t"]
+
+[ext_resource type="Script" uid="uid://cpo1328aucw34" path="res://spawn_marker.gd" id="1_fuobm"]
+[ext_resource type="Texture2D" uid="uid://cl1p07bv7l4xl" path="res://art/target1motion1.png" id="2_tpmkh"]
+[ext_resource type="PackedScene" uid="uid://bml4acwkrnxwh" path="res://shadow.tscn" id="2_uhkx4"]
+[ext_resource type="Texture2D" uid="uid://cqk535omq3s24" path="res://art/target1motion2.png" id="3_uhkx4"]
+[ext_resource type="Texture2D" uid="uid://dt5digrxdcfo5" path="res://art/target1motion3.png" id="4_vu4ov"]
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_l2a02"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("2_tpmkh")
+}, {
+"duration": 1.0,
+"texture": ExtResource("3_uhkx4")
+}, {
+"duration": 1.0,
+"texture": ExtResource("4_vu4ov")
+}],
+"loop": false,
+"name": &"target",
+"speed": 1.0
+}]
+
+[node name="SpawnMarker" type="Node2D" unique_id=1256420896]
+script = ExtResource("1_fuobm")
+mob_scene = ExtResource("2_uhkx4")
+metadata/_edit_group_ = true
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=1371137149]
+scale = Vector2(0.75, 0.75)
+sprite_frames = SubResource("SpriteFrames_l2a02")
+animation = &"target"
+frame = 2
+frame_progress = 1.0
+
+[connection signal="animation_finished" from="AnimatedSprite2D" to="." method="_on_animated_sprite_2d_animation_finished"]

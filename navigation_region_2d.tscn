@@ -1,0 +1,9 @@
+[gd_scene format=3 uid="uid://ddeoegwup5v2o"]
+
+[sub_resource type="NavigationPolygon" id="NavigationPolygon_ljy6n"]
+vertices = PackedVector2Array(1142.9766, 637, 10, 637.9922, 10, 10, 1142.0234, 10)
+polygons = Array[PackedInt32Array]([PackedInt32Array(0, 1, 2, 3)])
+outlines = Array[PackedVector2Array]([PackedVector2Array(0, 0, 1152, 0, 1153, 647, 0, 648)])
+
+[node name="NavigationRegion2D" type="NavigationRegion2D" unique_id=1795781430]
+navigation_polygon = SubResource("NavigationPolygon_ljy6n")

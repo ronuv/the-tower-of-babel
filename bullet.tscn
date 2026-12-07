@@ -1,0 +1,84 @@
+[gd_scene format=3 uid="uid://bcr5b5iy314uo"]
+
+[ext_resource type="Script" uid="uid://x3uwcn1oan6n" path="res://bullet.gd" id="1_2b2rl"]
+[ext_resource type="Texture2D" uid="uid://fitdur2vkdm5" path="res://art/pebble1.png" id="1_t4vbm"]
+[ext_resource type="Texture2D" uid="uid://cvgwofxndm44l" path="res://art/pebble2.png" id="2_2b2rl"]
+[ext_resource type="Texture2D" uid="uid://bw4rahekhspy4" path="res://art/pebbleBreaking1.png" id="2_2eep6"]
+[ext_resource type="Texture2D" uid="uid://06vr3rkn8j4i" path="res://art/pebble3.png" id="3_b7duk"]
+[ext_resource type="Texture2D" uid="uid://dh0fn67jhhgmw" path="res://art/pebbleBreaking2.png" id="3_qd0d2"]
+[ext_resource type="Texture2D" uid="uid://c2qnyw1mhox22" path="res://art/pebbleBreaking3.png" id="4_4r2mu"]
+[ext_resource type="Texture2D" uid="uid://cwxibajgi5q8v" path="res://art/pebbleBreaking4.png" id="5_o7457"]
+[ext_resource type="Texture2D" uid="uid://bf4110owjs4xq" path="res://art/pebbleBreaking5.png" id="6_ugsrq"]
+[ext_resource type="Texture2D" uid="uid://ual6sydcbnby" path="res://art/pebbleBreaking6.png" id="7_51pxt"]
+[ext_resource type="Texture2D" uid="uid://dp0vwtixcdelf" path="res://art/pebbleFalling.png" id="8_05w2j"]
+[ext_resource type="Texture2D" uid="uid://bjkfdqyoqcgmb" path="res://art/pebbleFalling2.png" id="9_ck3xx"]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_t2bd8"]
+radius = 46.0
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_h0pa3"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("2_2eep6")
+}, {
+"duration": 1.0,
+"texture": ExtResource("3_qd0d2")
+}, {
+"duration": 1.0,
+"texture": ExtResource("4_4r2mu")
+}, {
+"duration": 1.0,
+"texture": ExtResource("5_o7457")
+}, {
+"duration": 1.0,
+"texture": ExtResource("6_ugsrq")
+}, {
+"duration": 1.0,
+"texture": ExtResource("7_51pxt")
+}],
+"loop": false,
+"name": &"break",
+"speed": 25.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("8_05w2j")
+}, {
+"duration": 1.0,
+"texture": ExtResource("9_ck3xx")
+}],
+"loop": true,
+"name": &"fall",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("1_t4vbm")
+}, {
+"duration": 1.0,
+"texture": ExtResource("2_2b2rl")
+}, {
+"duration": 1.0,
+"texture": ExtResource("3_b7duk")
+}],
+"loop": true,
+"name": &"fly",
+"speed": 5.0
+}]
+
+[node name="Bullet" type="Area2D" unique_id=954892506]
+scale = Vector2(0.2, 0.2)
+script = ExtResource("1_2b2rl")
+metadata/_edit_group_ = true
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1292774879]
+shape = SubResource("CircleShape2D_t2bd8")
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=1955247921]
+position = Vector2(1, 1)
+sprite_frames = SubResource("SpriteFrames_h0pa3")
+animation = &"break"
+
+[connection signal="body_entered" from="." to="." method="_on_body_entered"]
+[connection signal="animation_finished" from="AnimatedSprite2D" to="." method="_on_animated_sprite_2d_animation_finished"]

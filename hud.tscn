@@ -1,0 +1,309 @@
+[gd_scene format=3 uid="uid://c4jtm1oek75jp"]
+
+[ext_resource type="FontFile" uid="uid://ctugqqvq2upu4" path="res://fonts/augusta/Augusta.ttf" id="1_37p78"]
+[ext_resource type="Script" uid="uid://ca02dcqdyy7tn" path="res://hud.gd" id="1_64ctp"]
+[ext_resource type="Texture2D" uid="uid://d003dvwu0vetg" path="res://art/fullheart1.png" id="3_8sq4i"]
+[ext_resource type="Texture2D" uid="uid://drxvo24qj7rdc" path="res://art/emptyheart1.png" id="3_640wx"]
+[ext_resource type="Texture2D" uid="uid://ctda74ddfyssg" path="res://art/deathcertificatebig1.png" id="5_a2258"]
+[ext_resource type="Texture2D" uid="uid://cy7f88rk4hpck" path="res://art/firstWinCup.png" id="6_1xsix"]
+
+[node name="HUD" type="CanvasLayer" unique_id=1352114973]
+script = ExtResource("1_64ctp")
+full_heart = ExtResource("3_8sq4i")
+empty_heart = ExtResource("3_640wx")
+
+[node name="Message" type="Label" parent="." unique_id=1678234691]
+anchors_preset = 7
+anchor_left = 0.5
+anchor_top = 1.0
+anchor_right = 0.5
+anchor_bottom = 1.0
+offset_left = -39.0
+offset_top = -85.0
+offset_right = 39.0
+offset_bottom = -62.0
+grow_horizontal = 2
+grow_vertical = 0
+theme_override_fonts/font = ExtResource("1_37p78")
+theme_override_font_sizes/font_size = 20
+text = "Don't die..."
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="StartButton" type="Button" parent="." unique_id=1220484814]
+anchors_preset = 7
+anchor_left = 0.5
+anchor_top = 1.0
+anchor_right = 0.5
+anchor_bottom = 1.0
+offset_left = -100.0
+offset_top = -146.0
+offset_right = 100.0
+offset_bottom = -96.0
+grow_horizontal = 2
+grow_vertical = 0
+theme_override_fonts/font = ExtResource("1_37p78")
+theme_override_font_sizes/font_size = 20
+text = "Start Game"
+
+[node name="ScoreLabel" type="Label" parent="." unique_id=413536769]
+anchors_preset = 5
+anchor_left = 0.5
+anchor_right = 0.5
+offset_left = -20.0
+offset_top = 14.0
+offset_right = 20.0
+offset_bottom = 48.0
+grow_horizontal = 2
+theme_override_fonts/font = ExtResource("1_37p78")
+theme_override_font_sizes/font_size = 30
+text = "0"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="MessageTimer" type="Timer" parent="." unique_id=1693545030]
+
+[node name="Hearts" type="HBoxContainer" parent="." unique_id=821390702]
+anchors_preset = 5
+anchor_left = 0.5
+anchor_right = 0.5
+offset_left = -562.0
+offset_top = 14.0
+offset_right = -254.0
+offset_bottom = 114.0
+grow_horizontal = 2
+scale = Vector2(0.4, 0.4)
+
+[node name="Heart" type="TextureRect" parent="Hearts" unique_id=1609432914]
+layout_mode = 2
+texture = ExtResource("3_8sq4i")
+
+[node name="Heart2" type="TextureRect" parent="Hearts" unique_id=4537762]
+layout_mode = 2
+texture = ExtResource("3_8sq4i")
+
+[node name="Heart3" type="TextureRect" parent="Hearts" unique_id=1261596565]
+layout_mode = 2
+texture = ExtResource("3_8sq4i")
+
+[node name="ScorePanel" type="TextureRect" parent="." unique_id=199360529]
+visible = false
+anchors_preset = 5
+anchor_left = 0.5
+anchor_right = 0.5
+offset_left = -167.99997
+offset_top = 91.0
+offset_right = -67.99997
+offset_bottom = 191.0
+grow_horizontal = 2
+scale = Vector2(3.5, 3.5)
+texture = ExtResource("5_a2258")
+
+[node name="MarginContainer" type="MarginContainer" parent="ScorePanel" unique_id=675048420]
+layout_mode = 1
+anchors_preset = 5
+anchor_left = 0.5
+anchor_right = 0.5
+offset_left = -30.857151
+offset_top = 4.285713
+offset_right = 105.14285
+offset_bottom = 201.2857
+grow_horizontal = 2
+scale = Vector2(0.5, 0.5)
+theme_override_constants/margin_left = 10
+theme_override_constants/margin_top = 10
+theme_override_constants/margin_right = 10
+theme_override_constants/margin_bottom = 10
+
+[node name="VBoxContainer" type="VBoxContainer" parent="ScorePanel/MarginContainer" unique_id=226581527]
+layout_mode = 2
+
+[node name="GameOverLabel" type="Label" parent="ScorePanel/MarginContainer/VBoxContainer" unique_id=2062292827]
+layout_mode = 2
+theme_override_fonts/font = ExtResource("1_37p78")
+text = "Game over bud"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="FinalScoreLabel" type="Label" parent="ScorePanel/MarginContainer/VBoxContainer" unique_id=721245651]
+layout_mode = 2
+theme_override_fonts/font = ExtResource("1_37p78")
+text = "Final score"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="HighScoreLabel" type="Label" parent="ScorePanel/MarginContainer/VBoxContainer" unique_id=1926448937]
+layout_mode = 2
+theme_override_fonts/font = ExtResource("1_37p78")
+text = "High score"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="TimeLabel" type="Label" parent="ScorePanel/MarginContainer/VBoxContainer" unique_id=295266821]
+layout_mode = 2
+theme_override_fonts/font = ExtResource("1_37p78")
+text = "Time"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="KillsLabel" type="Label" parent="ScorePanel/MarginContainer/VBoxContainer" unique_id=1766946925]
+layout_mode = 2
+theme_override_fonts/font = ExtResource("1_37p78")
+text = "Kills"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="BossKillsLabel" type="Label" parent="ScorePanel/MarginContainer/VBoxContainer" unique_id=1547860164]
+layout_mode = 2
+theme_override_fonts/font = ExtResource("1_37p78")
+text = "Boss kills"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="ComboLabel" type="Label" parent="ScorePanel/MarginContainer/VBoxContainer" unique_id=1587504161]
+layout_mode = 2
+theme_override_fonts/font = ExtResource("1_37p78")
+text = "Combo"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="WaveLabel" type="Label" parent="." unique_id=880750300]
+visible = false
+anchors_preset = 5
+anchor_left = 0.5
+anchor_right = 0.5
+offset_left = -30.0
+offset_top = 109.0
+offset_right = 26.0
+offset_bottom = 132.0
+grow_horizontal = 2
+theme_override_fonts/font = ExtResource("1_37p78")
+theme_override_font_sizes/font_size = 36
+text = "Wave 1"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="EnemyCountLabel" type="Label" parent="." unique_id=1174540390]
+anchors_preset = 5
+anchor_left = 0.5
+anchor_right = 0.5
+offset_left = 2.0
+offset_top = 44.0
+offset_right = 42.0
+offset_bottom = 67.0
+grow_horizontal = 2
+theme_override_colors/font_color = Color(0.6509804, 0, 0.015686275, 1)
+theme_override_fonts/font = ExtResource("1_37p78")
+theme_override_font_sizes/font_size = 14
+text = "10"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="WaveLabelSmall" type="Label" parent="." unique_id=1875429618]
+anchors_preset = 5
+anchor_left = 0.5
+anchor_right = 0.5
+offset_left = -41.0
+offset_top = 44.0
+offset_bottom = 67.0
+grow_horizontal = 2
+theme_override_colors/font_color = Color(0.15295073, 0.3185106, 0.6180168, 1)
+theme_override_fonts/font = ExtResource("1_37p78")
+theme_override_font_sizes/font_size = 14
+text = "1"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="VictoryPanel" type="TextureRect" parent="." unique_id=937532403]
+visible = false
+anchors_preset = 5
+anchor_left = 0.5
+anchor_right = 0.5
+offset_left = -145.0
+offset_top = 124.0
+offset_right = -45.0
+offset_bottom = 224.0
+grow_horizontal = 2
+scale = Vector2(3, 3)
+texture = ExtResource("6_1xsix")
+
+[node name="MarginContainer2" type="MarginContainer" parent="VictoryPanel" unique_id=2037117564]
+layout_mode = 1
+anchors_preset = 5
+anchor_left = 0.5
+anchor_right = 0.5
+offset_left = -35.33333
+offset_top = 5.666667
+offset_right = 100.66667
+offset_bottom = 202.66667
+grow_horizontal = 2
+scale = Vector2(0.5, 0.5)
+theme_override_constants/margin_left = 10
+theme_override_constants/margin_top = 10
+theme_override_constants/margin_right = 10
+theme_override_constants/margin_bottom = 10
+
+[node name="VBoxContainer" type="VBoxContainer" parent="VictoryPanel/MarginContainer2" unique_id=339693741]
+layout_mode = 2
+
+[node name="VictoryScoreLabel" type="Label" parent="VictoryPanel/MarginContainer2/VBoxContainer" unique_id=488348660]
+layout_mode = 2
+theme_override_fonts/font = ExtResource("1_37p78")
+text = "Score"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="VictoryHighScoreLabel" type="Label" parent="VictoryPanel/MarginContainer2/VBoxContainer" unique_id=1439974024]
+layout_mode = 2
+theme_override_fonts/font = ExtResource("1_37p78")
+text = "High Score"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="TimeLabel" type="Label" parent="VictoryPanel/MarginContainer2/VBoxContainer" unique_id=1788705270]
+layout_mode = 2
+theme_override_fonts/font = ExtResource("1_37p78")
+text = "Time"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="KillsLabel" type="Label" parent="VictoryPanel/MarginContainer2/VBoxContainer" unique_id=533837538]
+layout_mode = 2
+theme_override_fonts/font = ExtResource("1_37p78")
+text = "Kills"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="BossKillsLabel" type="Label" parent="VictoryPanel/MarginContainer2/VBoxContainer" unique_id=388460985]
+layout_mode = 2
+theme_override_fonts/font = ExtResource("1_37p78")
+text = "Boss Kills"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="ComboLabel" type="Label" parent="VictoryPanel/MarginContainer2/VBoxContainer" unique_id=1117534261]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.8175213, 0.8175213, 0.81752115, 1)
+theme_override_fonts/font = ExtResource("1_37p78")
+text = "Combo"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="PlayAgainButton" type="Button" parent="VictoryPanel" unique_id=1925123151]
+layout_mode = 1
+anchors_preset = 5
+anchor_left = 0.5
+anchor_right = 0.5
+offset_left = -35.0
+offset_top = 125.99999
+offset_right = 167.0202
+offset_bottom = 175.99997
+grow_horizontal = 2
+scale = Vector2(0.33, 0.33)
+theme_override_fonts/font = ExtResource("1_37p78")
+theme_override_font_sizes/font_size = 20
+text = "Start Over"
+
+[connection signal="pressed" from="StartButton" to="." method="_on_start_button_pressed"]
+[connection signal="timeout" from="MessageTimer" to="." method="_on_message_timer_timeout"]
+[connection signal="pressed" from="VictoryPanel/PlayAgainButton" to="." method="_on_play_again_button_pressed"]

@@ -1,0 +1,42 @@
+[gd_scene format=3 uid="uid://bml4acwkrnxwh"]
+
+[ext_resource type="Texture2D" uid="uid://d20tjn5j61qph" path="res://art/shadow1.png" id="1_icb2k"]
+[ext_resource type="Script" uid="uid://xyccrwcbs24r" path="res://shadow.gd" id="1_ov1mx"]
+[ext_resource type="Texture2D" uid="uid://dvsugy8v4ydiu" path="res://art/shadow3.png" id="3_eeawa"]
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_ivn5u"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("1_icb2k")
+}, {
+"duration": 1.0,
+"texture": ExtResource("3_eeawa")
+}],
+"loop": true,
+"name": &"move",
+"speed": 2.0
+}]
+
+[sub_resource type="CapsuleShape2D" id="CapsuleShape2D_icb2k"]
+radius = 3.0
+height = 48.0
+
+[node name="Shadow" type="CharacterBody2D" unique_id=1004104246 groups=["shadows"]]
+collision_mask = 0
+script = ExtResource("1_ov1mx")
+metadata/_edit_group_ = true
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=71718906]
+scale = Vector2(1.2, 1.2)
+sprite_frames = SubResource("SpriteFrames_ivn5u")
+animation = &"move"
+frame_progress = 0.79924405
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1249218068]
+position = Vector2(0, 9)
+shape = SubResource("CapsuleShape2D_icb2k")
+
+[node name="NavigationAgent2D" type="NavigationAgent2D" parent="." unique_id=235682815]
+path_desired_distance = 4.0
+target_desired_distance = 8.0

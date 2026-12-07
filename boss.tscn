@@ -1,0 +1,51 @@
+[gd_scene format=3 uid="uid://c84buoogq7elq"]
+
+[ext_resource type="Script" uid="uid://cs8vxe0xpbkf1" path="res://boss.gd" id="1_lnbgr"]
+[ext_resource type="Texture2D" uid="uid://0kti2spaih8a" path="res://art/creepling1.png" id="2_o1i15"]
+[ext_resource type="Texture2D" uid="uid://cqefi5frcseov" path="res://art/creepling2new.png" id="3_we8h1"]
+[ext_resource type="Texture2D" uid="uid://wuya8svtms0o" path="res://art/creepling3new.png" id="4_kvofc"]
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_ef0k6"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("2_o1i15")
+}],
+"loop": true,
+"name": &"phase1",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("3_we8h1")
+}],
+"loop": true,
+"name": &"phase2",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("4_kvofc")
+}],
+"loop": true,
+"name": &"phase3",
+"speed": 5.0
+}]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_lnbgr"]
+radius = 30.016663
+
+[node name="Boss" type="CharacterBody2D" unique_id=1235740071]
+script = ExtResource("1_lnbgr")
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=1867342114]
+sprite_frames = SubResource("SpriteFrames_ef0k6")
+animation = &"phase1"
+
+[node name="NavigationAgent2D" type="NavigationAgent2D" parent="." unique_id=1625163356]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=365971577]
+position = Vector2(1, -10)
+shape = SubResource("CircleShape2D_lnbgr")
+
+[node name="Timer" type="Timer" parent="." unique_id=658714285]

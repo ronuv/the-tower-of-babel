@@ -1,0 +1,77 @@
+[gd_scene format=3 uid="uid://c0af2v43f75bx"]
+
+[ext_resource type="Script" uid="uid://dptip7jmae8fq" path="res://player.gd" id="1_i3pqv"]
+[ext_resource type="Texture2D" uid="uid://bc1axmqcfgm84" path="res://art/shembig1.png" id="1_onrkg"]
+[ext_resource type="PackedScene" uid="uid://bcr5b5iy314uo" path="res://bullet.tscn" id="2_2hs0m"]
+[ext_resource type="Texture2D" uid="uid://clmlwe47xwbly" path="res://art/shembig2.png" id="2_i3pqv"]
+[ext_resource type="Texture2D" uid="uid://qmo3hr3r25o7" path="res://art/shambigdeath1.png" id="2_sweqy"]
+[ext_resource type="Texture2D" uid="uid://bg60pmqbuj116" path="res://art/shambigdeath2.png" id="3_2hs0m"]
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_hqtel"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("2_sweqy")
+}, {
+"duration": 1.0,
+"texture": ExtResource("3_2hs0m")
+}],
+"loop": true,
+"name": &"death",
+"speed": 1.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("1_onrkg")
+}, {
+"duration": 1.0,
+"texture": ExtResource("2_i3pqv")
+}],
+"loop": true,
+"name": &"up",
+"speed": 2.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("1_onrkg")
+}, {
+"duration": 1.0,
+"texture": ExtResource("2_i3pqv")
+}],
+"loop": true,
+"name": &"walk",
+"speed": 5.0
+}]
+
+[sub_resource type="CapsuleShape2D" id="CapsuleShape2D_sweqy"]
+radius = 13.0
+height = 64.0
+
+[node name="Player" type="Area2D" unique_id=1140622841]
+position = Vector2(544, 332)
+script = ExtResource("1_i3pqv")
+bullet_scene = ExtResource("2_2hs0m")
+metadata/_edit_group_ = true
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=439125855]
+scale = Vector2(0.75, 0.75)
+sprite_frames = SubResource("SpriteFrames_hqtel")
+animation = &"death"
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1141599638]
+scale = Vector2(0.75, 0.75)
+shape = SubResource("CapsuleShape2D_sweqy")
+
+[node name="DamageCooldownTimer" type="Timer" parent="." unique_id=1283715562]
+wait_time = 0.5
+one_shot = true
+
+[node name="ShootCooldownTimer" type="Timer" parent="." unique_id=1476194398]
+wait_time = 0.2
+one_shot = true
+
+[connection signal="body_entered" from="." to="." method="_on_body_entered"]
+[connection signal="hit" from="." to="." method="_on_hit"]
+[connection signal="animation_finished" from="AnimatedSprite2D" to="." method="_on_animated_sprite_2d_animation_finished"]
+[connection signal="timeout" from="DamageCooldownTimer" to="." method="_on_damage_cooldown_timer_timeout"]
+[connection signal="timeout" from="ShootCooldownTimer" to="." method="_on_shoot_cooldown_timer_timeout"]
