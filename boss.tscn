@@ -4,48 +4,141 @@
 [ext_resource type="Texture2D" uid="uid://0kti2spaih8a" path="res://art/creepling1.png" id="2_o1i15"]
 [ext_resource type="Texture2D" uid="uid://cqefi5frcseov" path="res://art/creepling2new.png" id="3_we8h1"]
 [ext_resource type="Texture2D" uid="uid://wuya8svtms0o" path="res://art/creepling3new.png" id="4_kvofc"]
+[ext_resource type="Texture2D" path="res://art/ground_shadow.png" id="gs_1"]
+[ext_resource type="Texture2D" path="res://art/anim/boss_phase1_1.png" id="b11"]
+[ext_resource type="Texture2D" path="res://art/anim/boss_phase1_2.png" id="b12"]
+[ext_resource type="Texture2D" path="res://art/anim/boss_phase1_3.png" id="b13"]
+[ext_resource type="Texture2D" path="res://art/anim/boss_phase1_4.png" id="b14"]
+[ext_resource type="Texture2D" path="res://art/anim/boss_phase1_hurt.png" id="b1h"]
+[ext_resource type="Texture2D" path="res://art/anim/boss_phase2_1.png" id="b21"]
+[ext_resource type="Texture2D" path="res://art/anim/boss_phase2_2.png" id="b22"]
+[ext_resource type="Texture2D" path="res://art/anim/boss_phase2_3.png" id="b23"]
+[ext_resource type="Texture2D" path="res://art/anim/boss_phase2_4.png" id="b24"]
+[ext_resource type="Texture2D" path="res://art/anim/boss_phase2_hurt.png" id="b2h"]
+[ext_resource type="Texture2D" path="res://art/anim/boss_phase3_1.png" id="b31"]
+[ext_resource type="Texture2D" path="res://art/anim/boss_phase3_2.png" id="b32"]
+[ext_resource type="Texture2D" path="res://art/anim/boss_phase3_3.png" id="b33"]
+[ext_resource type="Texture2D" path="res://art/anim/boss_phase3_4.png" id="b34"]
+[ext_resource type="Texture2D" path="res://art/anim/boss_phase3_hurt.png" id="b3h"]
 
 [sub_resource type="SpriteFrames" id="SpriteFrames_ef0k6"]
 animations = [{
 "frames": [{
 "duration": 1.0,
-"texture": ExtResource("2_o1i15")
+"texture": ExtResource("b11")
+}, {
+"duration": 1.0,
+"texture": ExtResource("b12")
+}, {
+"duration": 1.0,
+"texture": ExtResource("b13")
+}, {
+"duration": 1.0,
+"texture": ExtResource("b14")
 }],
 "loop": true,
 "name": &"phase1",
-"speed": 5.0
+"speed": 6.0
 }, {
 "frames": [{
 "duration": 1.0,
-"texture": ExtResource("3_we8h1")
+"texture": ExtResource("b1h")
+}],
+"loop": false,
+"name": &"phase1_hurt",
+"speed": 10.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("b21")
+}, {
+"duration": 1.0,
+"texture": ExtResource("b22")
+}, {
+"duration": 1.0,
+"texture": ExtResource("b23")
+}, {
+"duration": 1.0,
+"texture": ExtResource("b24")
 }],
 "loop": true,
 "name": &"phase2",
-"speed": 5.0
+"speed": 7.0
 }, {
 "frames": [{
 "duration": 1.0,
-"texture": ExtResource("4_kvofc")
+"texture": ExtResource("b2h")
+}],
+"loop": false,
+"name": &"phase2_hurt",
+"speed": 10.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("b31")
+}, {
+"duration": 1.0,
+"texture": ExtResource("b32")
+}, {
+"duration": 1.0,
+"texture": ExtResource("b33")
+}, {
+"duration": 1.0,
+"texture": ExtResource("b34")
 }],
 "loop": true,
 "name": &"phase3",
-"speed": 5.0
+"speed": 8.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("b3h")
+}],
+"loop": false,
+"name": &"phase3_hurt",
+"speed": 10.0
 }]
 
 [sub_resource type="CircleShape2D" id="CircleShape2D_lnbgr"]
 radius = 30.016663
 
+[sub_resource type="Gradient" id="Gradient_goo"]
+colors = PackedColorArray(0.93, 0.11, 0.14, 1, 0.47, 0, 0.15, 0)
+
 [node name="Boss" type="CharacterBody2D" unique_id=1235740071]
 script = ExtResource("1_lnbgr")
 
+[node name="GroundShadow" type="Sprite2D" parent="."]
+z_index = -1
+position = Vector2(0, 0)
+scale = Vector2(1.8, 1.8)
+texture = ExtResource("gs_1")
+
 [node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=1867342114]
+position = Vector2(0, -25)
 sprite_frames = SubResource("SpriteFrames_ef0k6")
 animation = &"phase1"
 
 [node name="NavigationAgent2D" type="NavigationAgent2D" parent="." unique_id=1625163356]
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=365971577]
-position = Vector2(1, -10)
+position = Vector2(1, -35)
 shape = SubResource("CircleShape2D_lnbgr")
 
 [node name="Timer" type="Timer" parent="." unique_id=658714285]
+
+[node name="Trail" type="CPUParticles2D" parent="."]
+position = Vector2(0, -25)
+amount = 12
+lifetime = 0.5
+local_coords = false
+emission_shape = 3
+emission_rect_extents = Vector2(28, 14)
+direction = Vector2(0, 1)
+spread = 40.0
+gravity = Vector2(0, 260)
+initial_velocity_min = 10.0
+initial_velocity_max = 40.0
+scale_amount_min = 2.0
+scale_amount_max = 4.0
+color_ramp = SubResource("Gradient_goo")
