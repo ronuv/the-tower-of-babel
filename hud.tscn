@@ -6,6 +6,10 @@
 [ext_resource type="Texture2D" uid="uid://drxvo24qj7rdc" path="res://art/emptyheart1.png" id="3_640wx"]
 [ext_resource type="Texture2D" uid="uid://ctda74ddfyssg" path="res://art/deathcertificatebig1.png" id="5_a2258"]
 [ext_resource type="Texture2D" uid="uid://cy7f88rk4hpck" path="res://art/firstWinCup.png" id="6_1xsix"]
+[ext_resource type="Texture2D" path="res://art/death_scroll.png" id="ds_1"]
+[ext_resource type="Texture2D" path="res://art/victory_scroll.png" id="vs_1"]
+[ext_resource type="Texture2D" path="res://art/wave_sign.png" id="wsign_1"]
+[ext_resource type="Texture2D" path="res://art/chain.png" id="chain_1"]
 
 [node name="HUD" type="CanvasLayer" unique_id=1352114973]
 script = ExtResource("1_64ctp")
@@ -86,99 +90,141 @@ texture = ExtResource("3_8sq4i")
 layout_mode = 2
 texture = ExtResource("3_8sq4i")
 
-[node name="ScorePanel" type="TextureRect" parent="." unique_id=199360529]
+[node name="ScorePanel" type="TextureRect" parent="."]
 visible = false
+texture_filter = 1
 anchors_preset = 5
 anchor_left = 0.5
 anchor_right = 0.5
-offset_left = -167.99997
-offset_top = 91.0
-offset_right = -67.99997
-offset_bottom = 191.0
+offset_left = -150.0
+offset_top = 95.0
+offset_right = 150.0
+offset_bottom = 495.0
 grow_horizontal = 2
-scale = Vector2(3.5, 3.5)
-texture = ExtResource("5_a2258")
+texture = ExtResource("ds_1")
+expand_mode = 1
 
-[node name="MarginContainer" type="MarginContainer" parent="ScorePanel" unique_id=675048420]
+[node name="MarginContainer" type="MarginContainer" parent="ScorePanel"]
 layout_mode = 1
-anchors_preset = 5
-anchor_left = 0.5
-anchor_right = 0.5
-offset_left = -30.857151
-offset_top = 4.285713
-offset_right = 105.14285
-offset_bottom = 201.2857
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
 grow_horizontal = 2
-scale = Vector2(0.5, 0.5)
-theme_override_constants/margin_left = 10
-theme_override_constants/margin_top = 10
-theme_override_constants/margin_right = 10
-theme_override_constants/margin_bottom = 10
+grow_vertical = 2
+theme_override_constants/margin_left = 48
+theme_override_constants/margin_top = 62
+theme_override_constants/margin_right = 48
+theme_override_constants/margin_bottom = 95
 
-[node name="VBoxContainer" type="VBoxContainer" parent="ScorePanel/MarginContainer" unique_id=226581527]
+[node name="VBoxContainer" type="VBoxContainer" parent="ScorePanel/MarginContainer"]
 layout_mode = 2
+theme_override_constants/separation = 4
+alignment = 1
 
-[node name="GameOverLabel" type="Label" parent="ScorePanel/MarginContainer/VBoxContainer" unique_id=2062292827]
+[node name="GameOverLabel" type="Label" parent="ScorePanel/MarginContainer/VBoxContainer"]
 layout_mode = 2
+theme_override_colors/font_color = Color(0.5, 0.0, 0.09, 1)
 theme_override_fonts/font = ExtResource("1_37p78")
-text = "Game over bud"
+theme_override_font_sizes/font_size = 28
+text = "GAME OVER"
 horizontal_alignment = 1
 vertical_alignment = 1
 
-[node name="FinalScoreLabel" type="Label" parent="ScorePanel/MarginContainer/VBoxContainer" unique_id=721245651]
+[node name="FinalScoreLabel" type="Label" parent="ScorePanel/MarginContainer/VBoxContainer"]
 layout_mode = 2
+theme_override_colors/font_color = Color(0.24, 0.13, 0.08, 1)
 theme_override_fonts/font = ExtResource("1_37p78")
-text = "Final score"
+theme_override_font_sizes/font_size = 19
+text = "Score"
 horizontal_alignment = 1
 vertical_alignment = 1
 
-[node name="HighScoreLabel" type="Label" parent="ScorePanel/MarginContainer/VBoxContainer" unique_id=1926448937]
+[node name="HighScoreLabel" type="Label" parent="ScorePanel/MarginContainer/VBoxContainer"]
 layout_mode = 2
+theme_override_colors/font_color = Color(0.24, 0.13, 0.08, 1)
 theme_override_fonts/font = ExtResource("1_37p78")
-text = "High score"
+theme_override_font_sizes/font_size = 19
+text = "High Score"
 horizontal_alignment = 1
 vertical_alignment = 1
 
-[node name="TimeLabel" type="Label" parent="ScorePanel/MarginContainer/VBoxContainer" unique_id=295266821]
+[node name="TimeLabel" type="Label" parent="ScorePanel/MarginContainer/VBoxContainer"]
 layout_mode = 2
+theme_override_colors/font_color = Color(0.24, 0.13, 0.08, 1)
 theme_override_fonts/font = ExtResource("1_37p78")
+theme_override_font_sizes/font_size = 19
 text = "Time"
 horizontal_alignment = 1
 vertical_alignment = 1
 
-[node name="KillsLabel" type="Label" parent="ScorePanel/MarginContainer/VBoxContainer" unique_id=1766946925]
+[node name="KillsLabel" type="Label" parent="ScorePanel/MarginContainer/VBoxContainer"]
 layout_mode = 2
+theme_override_colors/font_color = Color(0.24, 0.13, 0.08, 1)
 theme_override_fonts/font = ExtResource("1_37p78")
+theme_override_font_sizes/font_size = 19
 text = "Kills"
 horizontal_alignment = 1
 vertical_alignment = 1
 
-[node name="BossKillsLabel" type="Label" parent="ScorePanel/MarginContainer/VBoxContainer" unique_id=1547860164]
+[node name="BossKillsLabel" type="Label" parent="ScorePanel/MarginContainer/VBoxContainer"]
 layout_mode = 2
+theme_override_colors/font_color = Color(0.24, 0.13, 0.08, 1)
 theme_override_fonts/font = ExtResource("1_37p78")
+theme_override_font_sizes/font_size = 19
 text = "Boss kills"
 horizontal_alignment = 1
 vertical_alignment = 1
 
-[node name="ComboLabel" type="Label" parent="ScorePanel/MarginContainer/VBoxContainer" unique_id=1587504161]
+[node name="ComboLabel" type="Label" parent="ScorePanel/MarginContainer/VBoxContainer"]
 layout_mode = 2
+theme_override_colors/font_color = Color(0.24, 0.13, 0.08, 1)
 theme_override_fonts/font = ExtResource("1_37p78")
+theme_override_font_sizes/font_size = 19
 text = "Combo"
 horizontal_alignment = 1
 vertical_alignment = 1
 
-[node name="WaveLabel" type="Label" parent="." unique_id=880750300]
+[node name="WaveSign" type="Node2D" parent="."]
 visible = false
-anchors_preset = 5
-anchor_left = 0.5
-anchor_right = 0.5
-offset_left = -30.0
-offset_top = 109.0
-offset_right = 26.0
-offset_bottom = 132.0
-grow_horizontal = 2
+texture_filter = 1
+position = Vector2(576, -240)
+
+[node name="ChainLeft" type="Sprite2D" parent="WaveSign"]
+texture_repeat = 2
+position = Vector2(-97, -60)
+scale = Vector2(2, 2)
+texture = ExtResource("chain_1")
+centered = false
+region_enabled = true
+region_rect = Rect2(0, 0, 6, 84)
+
+[node name="ChainRight" type="Sprite2D" parent="WaveSign"]
+texture_repeat = 2
+position = Vector2(85, -60)
+scale = Vector2(2, 2)
+texture = ExtResource("chain_1")
+centered = false
+region_enabled = true
+region_rect = Rect2(0, 0, 6, 84)
+
+[node name="Tilt" type="Node2D" parent="WaveSign"]
+position = Vector2(-91, 104)
+
+[node name="Board" type="Sprite2D" parent="WaveSign/Tilt"]
+position = Vector2(91, 42)
+scale = Vector2(2, 2)
+texture = ExtResource("wsign_1")
+
+[node name="WaveLabel" type="Label" parent="WaveSign/Tilt"]
+offset_left = -19.0
+offset_top = 16.0
+offset_right = 201.0
+offset_bottom = 80.0
+theme_override_colors/font_color = Color(0.98, 0.9, 0.72, 1)
+theme_override_colors/font_outline_color = Color(0.15, 0.08, 0.03, 1)
+theme_override_constants/outline_size = 6
 theme_override_fonts/font = ExtResource("1_37p78")
-theme_override_font_sizes/font_size = 36
+theme_override_font_sizes/font_size = 30
 text = "Wave 1"
 horizontal_alignment = 1
 vertical_alignment = 1
@@ -214,92 +260,116 @@ text = "1"
 horizontal_alignment = 1
 vertical_alignment = 1
 
-[node name="VictoryPanel" type="TextureRect" parent="." unique_id=937532403]
+[node name="VictoryPanel" type="TextureRect" parent="."]
 visible = false
+texture_filter = 1
 anchors_preset = 5
 anchor_left = 0.5
 anchor_right = 0.5
-offset_left = -145.0
-offset_top = 124.0
-offset_right = -45.0
-offset_bottom = 224.0
+offset_left = -150.0
+offset_top = 95.0
+offset_right = 150.0
+offset_bottom = 535.0
 grow_horizontal = 2
-scale = Vector2(3, 3)
+texture = ExtResource("vs_1")
+expand_mode = 1
+
+[node name="Cup" type="TextureRect" parent="VictoryPanel"]
+texture_filter = 1
+layout_mode = 0
+offset_left = 80.0
+offset_top = 22.0
+offset_right = 220.0
+offset_bottom = 162.0
 texture = ExtResource("6_1xsix")
+expand_mode = 1
 
-[node name="MarginContainer2" type="MarginContainer" parent="VictoryPanel" unique_id=2037117564]
+[node name="MarginContainer2" type="MarginContainer" parent="VictoryPanel"]
 layout_mode = 1
-anchors_preset = 5
-anchor_left = 0.5
-anchor_right = 0.5
-offset_left = -35.33333
-offset_top = 5.666667
-offset_right = 100.66667
-offset_bottom = 202.66667
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
 grow_horizontal = 2
-scale = Vector2(0.5, 0.5)
-theme_override_constants/margin_left = 10
-theme_override_constants/margin_top = 10
-theme_override_constants/margin_right = 10
-theme_override_constants/margin_bottom = 10
+grow_vertical = 2
+theme_override_constants/margin_left = 48
+theme_override_constants/margin_top = 150
+theme_override_constants/margin_right = 48
+theme_override_constants/margin_bottom = 100
 
-[node name="VBoxContainer" type="VBoxContainer" parent="VictoryPanel/MarginContainer2" unique_id=339693741]
+[node name="VBoxContainer" type="VBoxContainer" parent="VictoryPanel/MarginContainer2"]
 layout_mode = 2
+theme_override_constants/separation = 0
+alignment = 1
 
-[node name="VictoryScoreLabel" type="Label" parent="VictoryPanel/MarginContainer2/VBoxContainer" unique_id=488348660]
+[node name="VictoryTitleLabel" type="Label" parent="VictoryPanel/MarginContainer2/VBoxContainer"]
 layout_mode = 2
+theme_override_colors/font_color = Color(0.55, 0.33, 0.02, 1)
 theme_override_fonts/font = ExtResource("1_37p78")
+theme_override_font_sizes/font_size = 28
+text = "VICTORY"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="VictoryScoreLabel" type="Label" parent="VictoryPanel/MarginContainer2/VBoxContainer"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.24, 0.13, 0.08, 1)
+theme_override_fonts/font = ExtResource("1_37p78")
+theme_override_font_sizes/font_size = 18
 text = "Score"
 horizontal_alignment = 1
 vertical_alignment = 1
 
-[node name="VictoryHighScoreLabel" type="Label" parent="VictoryPanel/MarginContainer2/VBoxContainer" unique_id=1439974024]
+[node name="VictoryHighScoreLabel" type="Label" parent="VictoryPanel/MarginContainer2/VBoxContainer"]
 layout_mode = 2
+theme_override_colors/font_color = Color(0.24, 0.13, 0.08, 1)
 theme_override_fonts/font = ExtResource("1_37p78")
+theme_override_font_sizes/font_size = 18
 text = "High Score"
 horizontal_alignment = 1
 vertical_alignment = 1
 
-[node name="TimeLabel" type="Label" parent="VictoryPanel/MarginContainer2/VBoxContainer" unique_id=1788705270]
+[node name="TimeLabel" type="Label" parent="VictoryPanel/MarginContainer2/VBoxContainer"]
 layout_mode = 2
+theme_override_colors/font_color = Color(0.24, 0.13, 0.08, 1)
 theme_override_fonts/font = ExtResource("1_37p78")
+theme_override_font_sizes/font_size = 18
 text = "Time"
 horizontal_alignment = 1
 vertical_alignment = 1
 
-[node name="KillsLabel" type="Label" parent="VictoryPanel/MarginContainer2/VBoxContainer" unique_id=533837538]
+[node name="KillsLabel" type="Label" parent="VictoryPanel/MarginContainer2/VBoxContainer"]
 layout_mode = 2
+theme_override_colors/font_color = Color(0.24, 0.13, 0.08, 1)
 theme_override_fonts/font = ExtResource("1_37p78")
+theme_override_font_sizes/font_size = 18
 text = "Kills"
 horizontal_alignment = 1
 vertical_alignment = 1
 
-[node name="BossKillsLabel" type="Label" parent="VictoryPanel/MarginContainer2/VBoxContainer" unique_id=388460985]
+[node name="BossKillsLabel" type="Label" parent="VictoryPanel/MarginContainer2/VBoxContainer"]
 layout_mode = 2
+theme_override_colors/font_color = Color(0.24, 0.13, 0.08, 1)
 theme_override_fonts/font = ExtResource("1_37p78")
+theme_override_font_sizes/font_size = 18
 text = "Boss Kills"
 horizontal_alignment = 1
 vertical_alignment = 1
 
-[node name="ComboLabel" type="Label" parent="VictoryPanel/MarginContainer2/VBoxContainer" unique_id=1117534261]
+[node name="ComboLabel" type="Label" parent="VictoryPanel/MarginContainer2/VBoxContainer"]
 layout_mode = 2
-theme_override_colors/font_color = Color(0.8175213, 0.8175213, 0.81752115, 1)
+theme_override_colors/font_color = Color(0.24, 0.13, 0.08, 1)
 theme_override_fonts/font = ExtResource("1_37p78")
+theme_override_font_sizes/font_size = 18
 text = "Combo"
 horizontal_alignment = 1
 vertical_alignment = 1
 
 [node name="PlayAgainButton" type="Button" parent="VictoryPanel" unique_id=1925123151]
-layout_mode = 1
-anchors_preset = 5
-anchor_left = 0.5
-anchor_right = 0.5
-offset_left = -35.0
-offset_top = 125.99999
-offset_right = 167.0202
-offset_bottom = 175.99997
-grow_horizontal = 2
-scale = Vector2(0.33, 0.33)
+layout_mode = 0
+offset_left = 50.0
+offset_top = 447.0
+offset_right = 250.0
+offset_bottom = 497.0
 theme_override_fonts/font = ExtResource("1_37p78")
 theme_override_font_sizes/font_size = 20
 text = "Start Over"
