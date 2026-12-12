@@ -9,6 +9,7 @@ var is_breaking := false
 
 func _ready():
 	start_position = global_position
+	add_to_group("bullets")
 	$AnimatedSprite2D.play("fly")
 
 func _physics_process(delta):

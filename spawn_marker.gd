@@ -14,16 +14,14 @@ func _ready():
 
 	screen_size = get_viewport_rect().size
 
-	id = randi()
-	print("Marker", id, "at", global_position)
+	# lets Main know something is still about to spawn
+	add_to_group("spawn_markers")
 
 # signal
 func _on_animated_sprite_2d_animation_finished():
 	var mob = mob_scene.instantiate()
 	mob.player = get_tree().get_first_node_in_group("player")
 	mob.global_position = global_position
-
-	mob.player = get_tree().current_scene.get_node("Player")
 
 	get_tree().current_scene.add_child(mob)
 

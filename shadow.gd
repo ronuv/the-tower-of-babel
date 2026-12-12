@@ -18,12 +18,9 @@ func _ready():
 	# Safety check
 	if player == null:
 		push_error("Shadow has NO player reference!")
-	else:
-		print("Shadow ready. Player =", player)
 
 func _physics_process(delta):
 	if player == null:
-		print("NO PLAYER FOUND")
 		return
 
 	# SIMPLE DIRECT MOVEMENT (no navigation)

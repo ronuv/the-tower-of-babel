@@ -8,7 +8,9 @@ extends Node
 
 @export var max_mobs := 10
 @export var max_waves := 5
-@export var final_wave_mob_count := 5
+@export var final_wave_mob_count := 10
+@export var final_wave_boss_count := 2
+@export var final_wave_spawn_interval := 0.8
 @export var debug_skip_to_wave := 0
 
 var score := 0
@@ -22,13 +24,15 @@ var mobs_per_level := 10
 var level_transitioning := false
 var game_running := false
 var game_finished := false
-var boss_spawned := false
+var bosses_spawned := 0
 var combo := 1
 var combo_timer := 0.0
 var highest_combo := 1
 var enemies_killed := 0
 var bosses_killed := 0
 var survival_time := 0.0
+
+const SAVE_PATH := "user://save.cfg"
 
 
 func _ready():
@@ -50,6 +54,8 @@ func _ready():
 
 	add_to_group("game")
 
+	load_high_score()
+
 
 func _process(delta):
 	if not game_running or game_finished:
@@ -62,8 +68,7 @@ func _process(delta):
 
 	survival_time += delta
 
-	var alive = get_tree().get_nodes_in_group("enemies").size()
-	hud.update_enemy_count(alive, mobs_per_level)
+	update_enemy_ui()
 
 	check_level_complete()
 
@@ -82,13 +87,16 @@ func new_game():
 	mobs_per_level = 10
 	spawned_mobs = 0
 	killed_mobs = 0
-	boss_spawned = false
+	bosses_spawned = 0
 	combo = 1
 	combo_timer = 0.0
 	highest_combo = 1
 	enemies_killed = 0
 	bosses_killed = 0
 	survival_time = 0.0
+
+	if debug_skip_to_wave > 0:
+		level = debug_skip_to_wave
 
 	# ensure player is fully disabled during intro
 	$Player.set_process(false)
@@ -101,7 +109,7 @@ func new_game():
 	hud.hide_score_panel()
 	hud.show_message("Get Ready")
 
-	get_tree().call_group("enemies", "queue_free")
+	clear_arena()
 	await get_tree().process_frame
 
 	$StartTimer.start()
@@ -118,10 +126,7 @@ func start_level():
 
 	spawned_mobs = 0
 	killed_mobs = 0
-	boss_spawned = false
-
-	if debug_skip_to_wave > 0:
-		level = debug_skip_to_wave
+	bosses_spawned = 0
 
 	mobs_per_level = 10 + (level - 1) * 10
 
@@ -130,7 +135,12 @@ func start_level():
 
 	$MobTimer.stop()
 
-	await hud.show_wave(level)
+	if level == max_waves:
+		# the final wave spawns at its own steady pace instead of the
+		# ever-faster normal wave timer
+		$MobTimer.wait_time = final_wave_spawn_interval
+
+	await hud.show_wave(level, level == max_waves)
 
 	await get_tree().create_timer(0.5).timeout
 
@@ -147,109 +157,93 @@ func _on_mob_timer_timeout():
 	if not game_running or game_finished:
 		return
 
-	var margin := 64
-	var pos: Vector2
-
 	if level == max_waves:
+		spawn_final_wave_tick()
+	else:
+		spawn_normal_wave_tick()
 
-		if not boss_spawned:
-			var boss_marker = spawn_marker_scene.instantiate()
-			boss_marker.global_position = $StartPosition.global_position
-			add_child(boss_marker)
 
-			await get_tree().create_timer(1.0).timeout
-
-			# safety check
-			if game_finished or not game_running:
-				return
-
-			var boss = boss_scene.instantiate()
-
-			# IMPORTANT
-			boss.global_position = $StartPosition.global_position
-
-			# assign player BEFORE adding to tree
-			boss.player = $Player
-
-			add_child(boss)
-
-			boss_spawned = true
-
-		if spawned_mobs < final_wave_mob_count:
-
-			var marker = spawn_marker_scene.instantiate()
-
-			while true:
-				pos = Vector2(
-					randf_range(margin, screen_size.x - margin),
-					randf_range(margin, screen_size.y - margin)
-				)
-
-				if pos.distance_to($Player.position) > min_distance:
-					break
-
-			marker.global_position = pos
-			add_child(marker)
-
-			await get_tree().create_timer(0.5).timeout
-
-			var mob = mob_scene.instantiate()
-			mob.player = $Player
-			mob.global_position = pos
-			add_child(mob)
-
-			spawned_mobs += 1
-
-		return
-
-	var alive = get_tree().get_nodes_in_group("enemies").size()
-
+# Normal waves: one shadow per tick until the wave's total is reached,
+# never more than max_mobs on screen (counting markers that are about to spawn).
+func spawn_normal_wave_tick():
 	if spawned_mobs >= mobs_per_level:
 		return
 
-	if alive >= max_mobs:
+	var on_screen = get_tree().get_nodes_in_group("enemies").size() \
+		+ get_tree().get_nodes_in_group("spawn_markers").size()
+	if on_screen >= max_mobs:
 		return
 
-	var marker = spawn_marker_scene.instantiate()
+	spawn_with_marker(mob_scene, random_spawn_position(min_distance))
+	spawned_mobs += 1
 
-	while true:
+
+# Final wave: first boss right away, second boss once half the shadows are out,
+# shadows in between.
+#
+# The counters are increased right away (not after a wait), so a timer tick
+# can never spawn the same boss twice. That race is what caused 5 bosses before.
+func spawn_final_wave_tick():
+	var shadows_for_next_boss = final_wave_mob_count * bosses_spawned / float(final_wave_boss_count)
+
+	if bosses_spawned < final_wave_boss_count and spawned_mobs >= shadows_for_next_boss:
+		spawn_with_marker(boss_scene, random_spawn_position(250))
+		bosses_spawned += 1
+		return
+
+	if spawned_mobs < final_wave_mob_count:
+		spawn_with_marker(mob_scene, random_spawn_position(min_distance))
+		spawned_mobs += 1
+
+
+# Shows the red target, which spawns `scene` when its animation ends.
+func spawn_with_marker(scene: PackedScene, pos: Vector2):
+	var marker = spawn_marker_scene.instantiate()
+	marker.mob_scene = scene
+	marker.global_position = pos
+	add_child(marker)
+
+
+func random_spawn_position(min_dist: float) -> Vector2:
+	var margin := 64
+	var pos: Vector2
+
+	for i in 50:
 		pos = Vector2(
 			randf_range(margin, screen_size.x - margin),
 			randf_range(margin, screen_size.y - margin)
 		)
-
-		if pos.distance_to($Player.position) > min_distance:
+		if pos.distance_to($Player.position) > min_dist:
 			break
 
-	marker.global_position = pos
-	add_child(marker)
+	return pos
 
-	spawned_mobs += 1
+
+# Removes everything left over from the last run.
+func clear_arena():
+	get_tree().call_group("enemies", "queue_free")
+	get_tree().call_group("spawn_markers", "queue_free")
+	get_tree().call_group("bullets", "queue_free")
 
 
 func check_level_complete():
 	if level_transitioning or not game_running:
 		return
 
-	if level == max_waves:
+	var alive = get_tree().get_nodes_in_group("enemies").size()
+	var pending = get_tree().get_nodes_in_group("spawn_markers").size()
 
-	# don't check victory until boss actually spawned
-		if not boss_spawned:
-			return
-
-		var boss_alive = not get_tree().get_nodes_in_group("boss").is_empty()
-		var enemies_alive = get_tree().get_nodes_in_group("enemies").size()
-
-		# ONLY win after boss existed and everything died
-		if not boss_alive and enemies_alive == 0:
-			level_transitioning = true
-			win_game()
-
+	# something is still alive or about to spawn
+	if alive > 0 or pending > 0:
 		return
 
-	var alive = get_tree().get_nodes_in_group("enemies").size()
+	if level == max_waves:
+		if bosses_spawned >= final_wave_boss_count and spawned_mobs >= final_wave_mob_count:
+			level_transitioning = true
+			win_game()
+		return
 
-	if spawned_mobs >= mobs_per_level and alive == 0:
+	if spawned_mobs >= mobs_per_level:
 		level_transitioning = true
 		next_level()
 
@@ -280,16 +274,21 @@ func win_game():
 	game_finished = true
 	game_running = false
 
-	# UPDATE HIGH SCORE
+	# freeze the player so they can't walk around or get hit behind the panel
+	$Player.set_process(false)
+	$Player.set_physics_process(false)
+	$Player.can_take_damage = false
+
 	if score > high_score:
 		high_score = score
+		save_high_score()
 
 	$MobTimer.stop()
 	$ScoreTimer.stop()
 
-	get_tree().call_group("enemies", "queue_free")
+	clear_arena()
 
-	await hud.show_message("You Win!")
+	await hud.show_win()
 
 	hud.show_victory(
 		score,
@@ -310,11 +309,12 @@ func game_over():
 
 	if score > high_score:
 		high_score = score
-	
+		save_high_score()
+
 	$MobTimer.stop()
 	$ScoreTimer.stop()
 
-	get_tree().call_group("enemies", "queue_free")
+	clear_arena()
 
 	await hud.show_game_over()
 	hud.show_score_panel(
@@ -346,13 +346,20 @@ func _on_player_hp_changed(hp):
 	hud.update_hp(hp, $Player.max_hp)
 
 
+# Shows "killed / total" for the current wave.
 func update_enemy_ui():
-	var alive = get_tree().get_nodes_in_group("enemies").size()
-	hud.update_enemy_count(alive, max_mobs)
+	hud.update_enemy_count(killed_mobs, wave_total())
+
+
+func wave_total() -> int:
+	if level == max_waves:
+		return final_wave_mob_count + final_wave_boss_count
+	return mobs_per_level
 
 
 func on_enemy_killed():
 	enemies_killed += 1
+	killed_mobs += 1
 
 	combo += 1
 	combo_timer = 2.0
@@ -372,5 +379,18 @@ func on_boss_hit():
 
 func on_boss_died():
 	bosses_killed += 1
+	killed_mobs += 1
 	score += 500
 	hud.update_score(score)
+
+
+func load_high_score():
+	var config = ConfigFile.new()
+	if config.load(SAVE_PATH) == OK:
+		high_score = config.get_value("scores", "high_score", 0)
+
+
+func save_high_score():
+	var config = ConfigFile.new()
+	config.set_value("scores", "high_score", high_score)
+	config.save(SAVE_PATH)

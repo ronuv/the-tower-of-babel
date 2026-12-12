@@ -20,7 +20,7 @@ func _physics_process(delta):
 	var dir = (player.global_position - global_position).normalized()
 
 	if dir.x != 0:
-		sprite.flip_h = velocity.x < 0
+		sprite.flip_h = dir.x < 0
 
 		# optional: slight slowdown when many mobs exist
 	var mob_pressure = get_tree().get_nodes_in_group("enemies").size()
@@ -28,13 +28,7 @@ func _physics_process(delta):
 
 	velocity = dir * speed * pressure_factor
 	move_and_slide()
-
-	for i in range(get_slide_collision_count()):
-		var collision = get_slide_collision(i)
-		var body = collision.get_collider()
-
-		if body.is_in_group("player"):
-			body.take_damage(1)
+	# (damage to the player is handled by the player's own hitbox)
 
 func take_damage(amount := 1):
 	get_tree().call_group("game", "on_boss_hit")

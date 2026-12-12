@@ -61,9 +61,22 @@ func _process(delta):
 	if shoot_dir != Vector2.ZERO:
 		shoot(shoot_dir)
 
-# signal
-func _on_body_entered(_body):
-	hit.emit()
+# signal: an enemy just touched us
+func _on_body_entered(body):
+	if body.is_in_group("enemies"):
+		hit.emit()
+
+# Keeps hurting the player while an enemy stays on top of them.
+# body_entered alone only fires on the first touch, so once the
+# 0.5s invincibility ended an enemy standing on you did nothing.
+func _physics_process(_delta):
+	if is_dead or not can_take_damage:
+		return
+
+	for body in get_overlapping_bodies():
+		if body.is_in_group("enemies"):
+			hit.emit()
+			return
 
 func start(pos):
 	position = pos
@@ -95,8 +108,9 @@ func die():
 	is_dead = true
 	died.emit()  # still notify Main something happened
 
-	# Stop movement input
+	# Stop movement input and contact damage
 	set_process(false)
+	set_physics_process(false)
 
 	# Play death animation
 	$AnimatedSprite2D.animation = "death"

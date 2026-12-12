@@ -31,6 +31,10 @@ func show_game_over():
 
 	$StartButton.show()
 
+func show_win():
+	show_message("You Win!")
+	await $MessageTimer.timeout
+
 func update_score(score):
 	$ScoreLabel.text = str(score)
 
@@ -71,9 +75,9 @@ func show_score_panel(
 func hide_score_panel():
 	$ScorePanel.hide()
 
-func show_wave(wave: int):
+func show_wave(wave: int, is_final := false):
 
-	if wave == 5:
+	if is_final:
 		$WaveLabel.text = "FINAL WAVE"
 	else:
 		$WaveLabel.text = "Wave " + str(wave)
@@ -110,16 +114,21 @@ func show_victory(score, high_score, time_survived, kills, bosses, highest_combo
 
 	$VictoryPanel.show()
 
-	$VictoryPanel/VictoryScoreLabel.text = "Score: " + str(score)
-	$VictoryPanel/VictoryHighScoreLabel.text = "High Score: " + str(high_score)
+	# The labels live inside MarginContainer2/VBoxContainer since they were
+	# centred (13/5). The old paths pointed at nothing, which caused the
+	# runtime error on winning.
+	var stats = $VictoryPanel/MarginContainer2/VBoxContainer
 
-	$VictoryPanel/TimeLabel.text = "Time Survived: " + format_time(time_survived)
+	stats.get_node("VictoryScoreLabel").text = "Score: " + str(score)
+	stats.get_node("VictoryHighScoreLabel").text = "High Score: " + str(high_score)
 
-	$VictoryPanel/KillsLabel.text = "Enemies Killed: " + str(kills)
+	stats.get_node("TimeLabel").text = "Time Survived: " + format_time(time_survived)
 
-	$VictoryPanel/BossKillsLabel.text = "Bosses Defeated: " + str(bosses)
+	stats.get_node("KillsLabel").text = "Enemies Killed: " + str(kills)
 
-	$VictoryPanel/ComboLabel.text = "Highest Combo: x" + str(highest_combo)
+	stats.get_node("BossKillsLabel").text = "Bosses Defeated: " + str(bosses)
+
+	stats.get_node("ComboLabel").text = "Highest Combo: x" + str(highest_combo)
 
 func show_final_wave():
 	$WaveLabel.text = "Final Wave"
