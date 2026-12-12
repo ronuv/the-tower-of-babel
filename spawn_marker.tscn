@@ -24,6 +24,7 @@ animations = [{
 }]
 
 [node name="SpawnMarker" type="Node2D" unique_id=1256420896]
+z_index = -5
 script = ExtResource("1_fuobm")
 mob_scene = ExtResource("2_uhkx4")
 metadata/_edit_group_ = true

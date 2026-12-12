@@ -1,6 +1,14 @@
 extends Node
 
 @onready var hud = $HUD
+@onready var player = $World/Player
+@onready var world = $World      # everything in here is drawn sorted by height on screen
+@onready var camera = $Camera2D
+
+# the back wall covers the top of the screen; nothing may stand above this line
+const WALL_BOTTOM := 80.0
+
+var shake_strength := 0.0
 
 @export var mob_scene: PackedScene
 @export var spawn_marker_scene: PackedScene
@@ -42,15 +50,15 @@ func _ready():
 	$ScoreTimer.stop()
 
 	# disable player BEFORE game starts
-	$Player.set_process(false)
-	$Player.set_physics_process(false)
-	$Player.hide()
+	player.set_process(false)
+	player.set_physics_process(false)
+	player.hide()
 
-	if not $Player.hp_changed.is_connected(_on_player_hp_changed):
-		$Player.hp_changed.connect(_on_player_hp_changed)
+	if not player.hp_changed.is_connected(_on_player_hp_changed):
+		player.hp_changed.connect(_on_player_hp_changed)
 	
-	if not $Player.died.is_connected(_on_player_died):
-		$Player.died.connect(_on_player_died)
+	if not player.died.is_connected(_on_player_died):
+		player.died.connect(_on_player_died)
 
 	add_to_group("game")
 
@@ -58,6 +66,8 @@ func _ready():
 
 
 func _process(delta):
+	update_shake(delta)
+
 	if not game_running or game_finished:
 		return
 
@@ -99,17 +109,17 @@ func new_game():
 		level = debug_skip_to_wave
 
 	# ensure player is fully disabled during intro
-	$Player.set_process(false)
-	$Player.set_physics_process(false)
-	$Player.hide()
-	$Player.start($StartPosition.position)
+	player.set_process(false)
+	player.set_physics_process(false)
+	player.hide()
+	player.start($StartPosition.position)
 
 	hud.update_score(score)
-	hud.update_hp($Player.hp, $Player.max_hp)
+	hud.update_hp(player.hp, player.max_hp)
 	hud.hide_score_panel()
 	hud.show_message("Get Ready")
 
-	clear_arena()
+	clear_arena(true)
 	await get_tree().process_frame
 
 	$StartTimer.start()
@@ -140,15 +150,15 @@ func start_level():
 		# ever-faster normal wave timer
 		$MobTimer.wait_time = final_wave_spawn_interval
 
-	await hud.show_wave(level, level == max_waves)
+	await hud.show_wave(level, level == max_waves, level == max_waves - 1)
 
 	await get_tree().create_timer(0.5).timeout
 
 	# NOW enable gameplay
 	game_running = true
-	$Player.show()
-	$Player.set_process(true)
-	$Player.set_physics_process(true)
+	player.show()
+	player.set_process(true)
+	player.set_physics_process(true)
 
 	$MobTimer.start()
 
@@ -201,7 +211,7 @@ func spawn_with_marker(scene: PackedScene, pos: Vector2):
 	var marker = spawn_marker_scene.instantiate()
 	marker.mob_scene = scene
 	marker.global_position = pos
-	add_child(marker)
+	world.add_child(marker)
 
 
 func random_spawn_position(min_dist: float) -> Vector2:
@@ -211,19 +221,23 @@ func random_spawn_position(min_dist: float) -> Vector2:
 	for i in 50:
 		pos = Vector2(
 			randf_range(margin, screen_size.x - margin),
-			randf_range(margin, screen_size.y - margin)
+			randf_range(WALL_BOTTOM + margin, screen_size.y - margin)
 		)
-		if pos.distance_to($Player.position) > min_dist:
+		if pos.distance_to(player.position) > min_dist:
 			break
 
 	return pos
 
 
 # Removes everything left over from the last run.
-func clear_arena():
+# Floor marks (boss splatters, goo) stay when a run ends and are only
+# wiped when a new run starts.
+func clear_arena(include_floor_marks := false):
 	get_tree().call_group("enemies", "queue_free")
 	get_tree().call_group("spawn_markers", "queue_free")
 	get_tree().call_group("bullets", "queue_free")
+	if include_floor_marks:
+		get_tree().call_group("decals", "queue_free")
 
 
 func check_level_complete():
@@ -275,9 +289,10 @@ func win_game():
 	game_running = false
 
 	# freeze the player so they can't walk around or get hit behind the panel
-	$Player.set_process(false)
-	$Player.set_physics_process(false)
-	$Player.can_take_damage = false
+	player.set_process(false)
+	player.set_physics_process(false)
+	player.can_take_damage = false
+	player.celebrate()
 
 	if score > high_score:
 		high_score = score
@@ -331,19 +346,19 @@ func _on_player_died():
 	$ScoreTimer.stop()
 	$MobTimer.stop()
 
-	if not $Player.death_animation_finished.is_connected(_on_player_death_animation_finished):
-		$Player.death_animation_finished.connect(_on_player_death_animation_finished)
+	if not player.death_animation_finished.is_connected(_on_player_death_animation_finished):
+		player.death_animation_finished.connect(_on_player_death_animation_finished)
 
 
 func _on_player_death_animation_finished():
-	if $Player.death_animation_finished.is_connected(_on_player_death_animation_finished):
-		$Player.death_animation_finished.disconnect(_on_player_death_animation_finished)
+	if player.death_animation_finished.is_connected(_on_player_death_animation_finished):
+		player.death_animation_finished.disconnect(_on_player_death_animation_finished)
 
 	game_over()
 
 
 func _on_player_hp_changed(hp):
-	hud.update_hp(hp, $Player.max_hp)
+	hud.update_hp(hp, player.max_hp)
 
 
 # Shows "killed / total" for the current wave.
@@ -394,3 +409,16 @@ func save_high_score():
 	var config = ConfigFile.new()
 	config.set_value("scores", "high_score", high_score)
 	config.save(SAVE_PATH)
+
+
+# Screen shake: call shake(8) for a small bump, shake(20) for a big hit.
+func shake(amount: float):
+	shake_strength = max(shake_strength, amount)
+
+
+func update_shake(delta):
+	if shake_strength > 0.1:
+		camera.offset = Vector2(randf_range(-1, 1), randf_range(-1, 1)) * shake_strength
+		shake_strength = lerp(shake_strength, 0.0, 10 * delta)
+	else:
+		camera.offset = Vector2.ZERO

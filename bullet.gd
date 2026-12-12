@@ -1,16 +1,32 @@
 extends Area2D
 
-@export var speed := 400
-@export var max_distance := 200  # adjust this (lower = shorter range)
+# The node sits on the ground (where the pebble's shadow is).
+# `height` is how high above the ground the pebble flies; the sprite and
+# hitbox are drawn that far up. Gravity pulls it down until it lands.
 
-var start_position: Vector2
+@export var speed := 400
+@export var max_distance := 200  # roughly how far a throw goes before landing
+@export var fall_gravity := 600.0
+
 var direction := Vector2.ZERO
+var height := 28.0
+var vertical_speed := 0.0
 var is_breaking := false
 
+@onready var sprite = $AnimatedSprite2D
+@onready var hitbox = $CollisionShape2D
+
+
 func _ready():
-	start_position = global_position
 	add_to_group("bullets")
-	$AnimatedSprite2D.play("fly")
+	sprite.play("fly")
+
+	# pick the upward speed so the pebble lands after about max_distance
+	var flight_time = max_distance / float(speed)
+	vertical_speed = (fall_gravity * flight_time * flight_time / 2.0 - height) / flight_time
+
+	update_height()
+
 
 func _physics_process(delta):
 	if is_breaking:
@@ -18,28 +34,43 @@ func _physics_process(delta):
 
 	position += direction * speed * delta
 
-	if global_position.distance_to(start_position) > max_distance:
+	vertical_speed -= fall_gravity * delta
+	height += vertical_speed * delta
+
+	if height <= 0:
+		height = 0
+		update_height()
 		break_bullet()
+		return
+
+	update_height()
+
+
+func update_height():
+	sprite.position.y = -height
+	hitbox.position.y = -height
+
 
 func _on_body_entered(body):
 	if body.is_in_group("enemies"):
 		body.take_damage(1)
 		break_bullet()
 
+
 func break_bullet():
 	if is_breaking:
 		return
 
 	is_breaking = true
-	global_position += direction * 5
 
 	# use deferred
-	$CollisionShape2D.set_deferred("disabled", true)
+	hitbox.set_deferred("disabled", true)
 
 	# also stop detecting collisions entirely
 	set_deferred("monitoring", false)
 
-	$AnimatedSprite2D.play("break")
+	sprite.play("break")
+
 
 func _on_animated_sprite_2d_animation_finished():
 	if is_breaking:

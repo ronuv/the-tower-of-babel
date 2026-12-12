@@ -13,6 +13,7 @@
 [ext_resource type="Texture2D" uid="uid://dp0vwtixcdelf" path="res://art/pebbleFalling.png" id="8_05w2j"]
 [ext_resource type="Texture2D" uid="uid://bjkfdqyoqcgmb" path="res://art/pebbleFalling2.png" id="9_ck3xx"]
 
+[ext_resource type="Texture2D" path="res://art/ground_shadow.png" id="gs_1"]
 [sub_resource type="CircleShape2D" id="CircleShape2D_t2bd8"]
 radius = 46.0
 
@@ -68,15 +69,21 @@ animations = [{
 }]
 
 [node name="Bullet" type="Area2D" unique_id=954892506]
-scale = Vector2(0.2, 0.2)
 script = ExtResource("1_2b2rl")
 metadata/_edit_group_ = true
 
+[node name="GroundShadow" type="Sprite2D" parent="."]
+z_index = -1
+position = Vector2(0, 0)
+scale = Vector2(0.3, 0.3)
+texture = ExtResource("gs_1")
+
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1292774879]
+scale = Vector2(0.2, 0.2)
 shape = SubResource("CircleShape2D_t2bd8")
 
 [node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=1955247921]
-position = Vector2(1, 1)
+scale = Vector2(0.2, 0.2)
 sprite_frames = SubResource("SpriteFrames_h0pa3")
 animation = &"break"
 

@@ -23,6 +23,6 @@ func _on_animated_sprite_2d_animation_finished():
 	mob.player = get_tree().get_first_node_in_group("player")
 	mob.global_position = global_position
 
-	get_tree().current_scene.add_child(mob)
+	get_parent().add_child(mob)
 
 	queue_free()
