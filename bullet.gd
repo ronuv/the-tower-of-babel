@@ -1,4 +1,5 @@
 extends Area2D
+const Sfx = preload("res://sfx/sfx.gd")
 
 # The node sits on the ground (where the pebble's shadow is).
 # `height` is how high above the ground the pebble flies; the sprite and
@@ -9,6 +10,7 @@ extends Area2D
 @export var fall_gravity := 600.0
 
 var direction := Vector2.ZERO
+var carry_velocity := Vector2.ZERO   # some of Shem's walking speed, set when thrown
 var height := 28.0
 var vertical_speed := 0.0
 var is_breaking := false
@@ -32,7 +34,7 @@ func _physics_process(delta):
 	if is_breaking:
 		return  # completely stop movement
 
-	position += direction * speed * delta
+	position += (direction * speed + carry_velocity) * delta
 
 	vertical_speed -= fall_gravity * delta
 	height += vertical_speed * delta
@@ -62,6 +64,7 @@ func break_bullet():
 		return
 
 	is_breaking = true
+	Sfx.play(self, "pebble_break", 0.15)
 
 	# use deferred
 	hitbox.set_deferred("disabled", true)

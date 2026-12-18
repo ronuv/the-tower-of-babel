@@ -1,8 +1,9 @@
 extends CharacterBody2D
 
 const Effects = preload("res://effects/effects.gd")
+const Sfx = preload("res://sfx/sfx.gd")
 
-@export var hp := 50
+@export var hp := 58   # 15 hits in phase 1, 10 in phase 2, 33 in phase 3
 @export var speed := 90
 
 @onready var sprite = $AnimatedSprite2D
@@ -10,6 +11,8 @@ const Effects = preload("res://effects/effects.gd")
 var player
 var landed := false
 var phase := 1
+const PHASE2_HP := 43
+const PHASE3_HP := 33
 var hurt_time := 0.0      # while > 0 the hurt frame is shown
 var goo_timer := 0.0      # counts down to the next goo drop on the floor
 
@@ -57,6 +60,12 @@ func take_damage(amount := 1):
 
 	update_phase()
 
+	# in its last phase every hit squeals a little higher: it's nearly dead
+	var pitch = 1.0
+	if phase == 3:
+		pitch = 1.0 + 1.2 * (PHASE3_HP - max(hp, 0)) / float(PHASE3_HP)
+	Sfx.play(self, "boss_hit", 0.05, 0.0, pitch)
+
 	if hp <= 0:
 		die()
 		return
@@ -67,10 +76,10 @@ func take_damage(amount := 1):
 
 func update_phase():
 	var new_phase = phase
-	if hp <= 25:
+	if hp <= PHASE3_HP:
 		new_phase = 3
 		speed = 300
-	elif hp <= 35:
+	elif hp <= PHASE2_HP:
 		new_phase = 2
 		speed = 200
 
@@ -79,6 +88,10 @@ func update_phase():
 		$Trail.amount = 12 * phase
 		squash()
 		get_tree().call_group("game", "shake", 8)
+		if phase == 3:
+			Sfx.play(self, "creepling_growl", 0.03)
+		else:
+			Sfx.play(self, "boss_angry", 0.03)
 
 func set_player(p):
 	player = p
@@ -87,6 +100,7 @@ func die():
 	get_tree().call_group("game", "on_boss_died")
 	get_tree().call_group("game", "shake", 22)
 	Effects.boss_splat(get_parent(), global_position)
+	Sfx.play(self, "boss_die", 0.04)
 	queue_free()
 
 
@@ -116,6 +130,7 @@ func _on_landed():
 	$Trail.emitting = true
 	squash()
 	get_tree().call_group("game", "shake", 18)   # heavy landing
+	Sfx.play(self, "boss_land", 0.05)
 	Effects.burst(get_parent(), global_position, Color(0.6, 0.0, 0.19), 16, 160.0)
 
 
