@@ -20,6 +20,10 @@ var shake_strength := 0.0
 @export var final_wave_boss_count := 2
 @export var final_wave_spawn_interval := 0.8
 @export var debug_skip_to_wave := 0
+# Shadows get tougher: they start with shadow_base_hp and gain one more
+# every shadow_hp_every_waves waves (2, 2, 3, 3, 4 with the defaults).
+@export var shadow_base_hp := 2
+@export var shadow_hp_every_waves := 2
 
 var score := 0
 var high_score := 0
@@ -39,8 +43,21 @@ var highest_combo := 1
 var enemies_killed := 0
 var bosses_killed := 0
 var survival_time := 0.0
+# goes up every time a run starts or is left for the main menu, so code that
+# was waiting (wave signs, timers) knows its run is over and stops
+var run_id := 0
+var leaving := false
 
-const SAVE_PATH := "user://save.cfg"
+const TOWER_ROOM := "res://ui/tower_room.tscn"
+
+# Background music: an original lyre and frame drum loop, a little faster
+# every wave. The music player itself lives in the UI autoload, so it
+# keeps playing between scenes; its loudness is the Music volume in Settings.
+const MUSIC_TRACKS := [
+	preload("res://music/shinar.ogg"), preload("res://music/shinar_2.ogg"),
+	preload("res://music/shinar_3.ogg"), preload("res://music/shinar_4.ogg"),
+]
+const MUSIC_FINAL := preload("res://music/shinar_final.ogg")
 
 
 func _ready():
@@ -64,6 +81,31 @@ func _ready():
 
 	load_high_score()
 
+	UI.main_menu_pressed.connect(return_to_menu)
+	hud.menu_requested.connect(return_to_menu)
+
+	# the menus in the tower room start this scene: go straight into a run
+	new_game()
+
+
+# Leaves the run (from the pause screen or an end scroll) for the
+# menu of the save you are playing on.
+func return_to_menu():
+	if leaving:
+		return
+	leaving = true
+	run_id += 1
+	game_running = false
+	game_finished = true
+	$MobTimer.stop()
+	Settings.open_slot_menu_next = true
+	UI.change_scene(TOWER_ROOM)
+
+
+# Pausing only makes sense while a run is going on.
+func can_pause() -> bool:
+	return game_running and not game_finished and not player.is_dead
+
 
 func _process(delta):
 	update_shake(delta)
@@ -84,6 +126,8 @@ func _process(delta):
 
 
 func new_game():
+	run_id += 1
+	var run = run_id
 	game_finished = false
 	game_running = false
 
@@ -121,6 +165,8 @@ func new_game():
 
 	clear_arena(true)
 	await get_tree().process_frame
+	if run != run_id:
+		return
 
 	$StartTimer.start()
 
@@ -130,8 +176,11 @@ func _on_start_timer_timeout():
 
 
 func start_level():
+	var run = run_id
 	level_transitioning = false
 	await get_tree().process_frame
+	if run != run_id:
+		return
 	game_running = true
 
 	spawned_mobs = 0
@@ -140,7 +189,7 @@ func start_level():
 
 	mobs_per_level = 10 + (level - 1) * 10
 
-	hud.update_wave_small(level)
+	hud.update_wave_small(level, max_waves)
 	update_enemy_ui()
 
 	$MobTimer.stop()
@@ -150,9 +199,14 @@ func start_level():
 		# ever-faster normal wave timer
 		$MobTimer.wait_time = final_wave_spawn_interval
 
+	play_music_for_wave(level, level == max_waves)
 	await hud.show_wave(level, level == max_waves, level == max_waves - 1)
+	if run != run_id:
+		return
 
-	await get_tree().create_timer(0.5).timeout
+	await get_tree().create_timer(0.5, false).timeout   # false: the wait stops while paused
+	if run != run_id:
+		return
 
 	# NOW enable gameplay
 	game_running = true
@@ -210,8 +264,14 @@ func spawn_final_wave_tick():
 func spawn_with_marker(scene: PackedScene, pos: Vector2):
 	var marker = spawn_marker_scene.instantiate()
 	marker.mob_scene = scene
+	if scene == mob_scene:
+		marker.mob_hp = shadow_hp_for_wave(level)
 	marker.global_position = pos
 	world.add_child(marker)
+
+
+func shadow_hp_for_wave(wave: int) -> int:
+	return shadow_base_hp + floori((wave - 1) / float(shadow_hp_every_waves))
 
 
 func random_spawn_position(min_dist: float) -> Vector2:
@@ -272,13 +332,16 @@ func next_level():
 	mobs_per_level += 10
 	$MobTimer.wait_time *= 0.7
 
+	var run = run_id
 	await wave_transition()
+	if run != run_id:
+		return
 	start_level()
 
 
 func wave_transition():
 	$MobTimer.stop()
-	await get_tree().create_timer(1.0).timeout
+	await get_tree().create_timer(1.0, false).timeout   # false: the wait stops while paused
 
 
 func win_game():
@@ -293,10 +356,11 @@ func win_game():
 	player.set_physics_process(false)
 	player.can_take_damage = false
 	player.celebrate()
+	stop_music()
 
 	if score > high_score:
 		high_score = score
-		save_high_score()
+	Settings.record_run(score, level, true, survival_time)
 
 	$MobTimer.stop()
 	$ScoreTimer.stop()
@@ -324,7 +388,7 @@ func game_over():
 
 	if score > high_score:
 		high_score = score
-		save_high_score()
+	Settings.record_run(score, level, false, survival_time)
 
 	$MobTimer.stop()
 	$ScoreTimer.stop()
@@ -343,6 +407,7 @@ func game_over():
 
 
 func _on_player_died():
+	stop_music()
 	$ScoreTimer.stop()
 	$MobTimer.stop()
 
@@ -399,16 +464,22 @@ func on_boss_died():
 	hud.update_score(score)
 
 
+# Switches to the music for this wave, crossfading from the old track.
+# Each wave has its own slightly faster version; the final wave has an
+# intense version with war drums.
+func play_music_for_wave(wave: int, is_final := false):
+	var track = MUSIC_FINAL if is_final else MUSIC_TRACKS[clamp(wave - 1, 0, MUSIC_TRACKS.size() - 1)]
+	UI.play_music(track)
+
+
+func stop_music(fade_time := 1.5):
+	UI.stop_music(fade_time)
+
+
+# The high score of the save you are playing on (see ui/settings.gd).
+# It is saved together with the other stats when a run ends.
 func load_high_score():
-	var config = ConfigFile.new()
-	if config.load(SAVE_PATH) == OK:
-		high_score = config.get_value("scores", "high_score", 0)
-
-
-func save_high_score():
-	var config = ConfigFile.new()
-	config.set_value("scores", "high_score", high_score)
-	config.save(SAVE_PATH)
+	high_score = Settings.load_slot(Settings.current_slot).high_score
 
 
 # Screen shake: call shake(8) for a small bump, shake(20) for a big hit.

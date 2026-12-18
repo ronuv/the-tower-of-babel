@@ -1,0 +1,75 @@
+[gd_scene load_steps=6 format=3]
+
+[ext_resource type="Script" path="res://ui/title_screen.gd" id="1_title"]
+[ext_resource type="Texture2D" path="res://art/title/sky.png" id="2_sky"]
+[ext_resource type="Texture2D" path="res://art/title/tower.png" id="3_tower"]
+[ext_resource type="Texture2D" path="res://art/title/sun.png" id="4_sun"]
+[ext_resource type="Theme" path="res://ui/theme.tres" id="5_theme"]
+
+[node name="TitleScreen" type="Control"]
+texture_filter = 1
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme = ExtResource("5_theme")
+script = ExtResource("1_title")
+
+[node name="World" type="Node2D" parent="."]
+scale = Vector2(3, 3)
+
+[node name="Sky" type="Sprite2D" parent="World"]
+texture = ExtResource("2_sky")
+centered = false
+
+[node name="Sun" type="Sprite2D" parent="World"]
+position = Vector2(318, 470)
+texture = ExtResource("4_sun")
+
+[node name="CloudsBehind" type="Node2D" parent="World"]
+
+[node name="Tower" type="Sprite2D" parent="World"]
+texture = ExtResource("3_tower")
+centered = false
+
+[node name="CloudsInFront" type="Node2D" parent="World"]
+
+[node name="Birds" type="Node2D" parent="."]
+
+[node name="Title" type="Label" parent="."]
+unique_name_in_owner = true
+modulate = Color(1, 1, 1, 0)
+layout_mode = 1
+anchors_preset = 10
+anchor_right = 1.0
+offset_top = 150.0
+offset_bottom = 260.0
+grow_horizontal = 2
+theme_type_variation = &"TitleLabel"
+theme_override_font_sizes/font_size = 84
+text = "The Tower of Babel"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="PressAnyKey" type="Label" parent="."]
+unique_name_in_owner = true
+modulate = Color(1, 1, 1, 0)
+layout_mode = 1
+anchors_preset = 12
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_top = -110.0
+offset_bottom = -60.0
+grow_horizontal = 2
+grow_vertical = 0
+theme_type_variation = &"TitleLabel"
+theme_override_constants/outline_size = 6
+theme_override_constants/shadow_offset_x = 2
+theme_override_constants/shadow_offset_y = 2
+theme_override_font_sizes/font_size = 28
+text = "Press any key"
+horizontal_alignment = 1
+vertical_alignment = 1

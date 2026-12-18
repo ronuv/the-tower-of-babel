@@ -30,40 +30,40 @@ grow_horizontal = 2
 grow_vertical = 0
 theme_override_fonts/font = ExtResource("1_37p78")
 theme_override_font_sizes/font_size = 20
+visible = false
 text = "Don't die..."
 horizontal_alignment = 1
 vertical_alignment = 1
 
 [node name="StartButton" type="Button" parent="." unique_id=1220484814]
+visible = false
 anchors_preset = 7
 anchor_left = 0.5
 anchor_top = 1.0
 anchor_right = 0.5
 anchor_bottom = 1.0
-offset_left = -100.0
+offset_left = -200.0
 offset_top = -146.0
-offset_right = 100.0
+offset_right = -10.0
 offset_bottom = -96.0
 grow_horizontal = 2
 grow_vertical = 0
-theme_override_fonts/font = ExtResource("1_37p78")
-theme_override_font_sizes/font_size = 20
-text = "Start Game"
+text = "Try Again"
 
-[node name="ScoreLabel" type="Label" parent="." unique_id=413536769]
-anchors_preset = 5
+[node name="MenuButton" type="Button" parent="."]
+visible = false
+anchors_preset = 7
 anchor_left = 0.5
+anchor_top = 1.0
 anchor_right = 0.5
-offset_left = -20.0
-offset_top = 14.0
-offset_right = 20.0
-offset_bottom = 48.0
+anchor_bottom = 1.0
+offset_left = 10.0
+offset_top = -146.0
+offset_right = 200.0
+offset_bottom = -96.0
 grow_horizontal = 2
-theme_override_fonts/font = ExtResource("1_37p78")
-theme_override_font_sizes/font_size = 30
-text = "0"
-horizontal_alignment = 1
-vertical_alignment = 1
+grow_vertical = 0
+text = "Main Menu"
 
 [node name="MessageTimer" type="Timer" parent="." unique_id=1693545030]
 
@@ -229,34 +229,61 @@ text = "Wave 1"
 horizontal_alignment = 1
 vertical_alignment = 1
 
-[node name="EnemyCountLabel" type="Label" parent="." unique_id=1174540390]
-anchors_preset = 5
-anchor_left = 0.5
-anchor_right = 0.5
-offset_left = 2.0
-offset_top = 44.0
-offset_right = 42.0
-offset_bottom = 67.0
-grow_horizontal = 2
-theme_override_colors/font_color = Color(0.6509804, 0, 0.015686275, 1)
+[node name="Counters" type="TextureRect" parent="."]
+texture_filter = 1
+anchors_preset = 1
+anchor_left = 1.0
+anchor_right = 1.0
+offset_left = -236.0
+offset_top = 4.0
+offset_right = -12.0
+offset_bottom = 118.0
+grow_horizontal = 0
+texture = ExtResource("wsign_1")
+expand_mode = 1
+
+[node name="VBoxContainer" type="VBoxContainer" parent="Counters"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 10.0
+offset_top = 15.0
+offset_right = -10.0
+offset_bottom = -6.0
+theme_override_constants/separation = -4
+alignment = 1
+
+[node name="WaveLabelSmall" type="Label" parent="Counters/VBoxContainer"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.62, 0.8, 1, 1)
+theme_override_colors/font_outline_color = Color(0.1, 0.06, 0.03, 1)
+theme_override_constants/outline_size = 6
 theme_override_fonts/font = ExtResource("1_37p78")
-theme_override_font_sizes/font_size = 14
-text = "10"
+theme_override_font_sizes/font_size = 22
+text = "Wave 1 of 5"
 horizontal_alignment = 1
 vertical_alignment = 1
 
-[node name="WaveLabelSmall" type="Label" parent="." unique_id=1875429618]
-anchors_preset = 5
-anchor_left = 0.5
-anchor_right = 0.5
-offset_left = -41.0
-offset_top = 44.0
-offset_bottom = 67.0
-grow_horizontal = 2
-theme_override_colors/font_color = Color(0.15295073, 0.3185106, 0.6180168, 1)
+[node name="EnemyCountLabel" type="Label" parent="Counters/VBoxContainer"]
+layout_mode = 2
+theme_override_colors/font_color = Color(1, 0.5, 0.45, 1)
+theme_override_colors/font_outline_color = Color(0.1, 0.06, 0.03, 1)
+theme_override_constants/outline_size = 6
 theme_override_fonts/font = ExtResource("1_37p78")
-theme_override_font_sizes/font_size = 14
-text = "1"
+theme_override_font_sizes/font_size = 22
+text = "Enemies 0 of 10"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="ScoreLabel" type="Label" parent="Counters/VBoxContainer"]
+layout_mode = 2
+theme_override_colors/font_color = Color(1, 0.86, 0.45, 1)
+theme_override_colors/font_outline_color = Color(0.1, 0.06, 0.03, 1)
+theme_override_constants/outline_size = 6
+theme_override_fonts/font = ExtResource("1_37p78")
+theme_override_font_sizes/font_size = 22
+text = "Score: 0"
 horizontal_alignment = 1
 vertical_alignment = 1
 
@@ -366,14 +393,22 @@ vertical_alignment = 1
 
 [node name="PlayAgainButton" type="Button" parent="VictoryPanel" unique_id=1925123151]
 layout_mode = 0
-offset_left = 50.0
+offset_left = -50.0
 offset_top = 447.0
-offset_right = 250.0
+offset_right = 140.0
 offset_bottom = 497.0
-theme_override_fonts/font = ExtResource("1_37p78")
-theme_override_font_sizes/font_size = 20
-text = "Start Over"
+text = "Play Again"
+
+[node name="VictoryMenuButton" type="Button" parent="VictoryPanel"]
+layout_mode = 0
+offset_left = 160.0
+offset_top = 447.0
+offset_right = 350.0
+offset_bottom = 497.0
+text = "Main Menu"
 
 [connection signal="pressed" from="StartButton" to="." method="_on_start_button_pressed"]
 [connection signal="timeout" from="MessageTimer" to="." method="_on_message_timer_timeout"]
 [connection signal="pressed" from="VictoryPanel/PlayAgainButton" to="." method="_on_play_again_button_pressed"]
+[connection signal="pressed" from="MenuButton" to="." method="_on_menu_button_pressed"]
+[connection signal="pressed" from="VictoryPanel/VictoryMenuButton" to="." method="_on_menu_button_pressed"]
