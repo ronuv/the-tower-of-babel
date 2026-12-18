@@ -7,31 +7,188 @@
 [ext_resource type="Texture2D" uid="uid://qmo3hr3r25o7" path="res://art/shambigdeath1.png" id="2_sweqy"]
 [ext_resource type="Texture2D" uid="uid://bg60pmqbuj116" path="res://art/shambigdeath2.png" id="3_2hs0m"]
 [ext_resource type="Texture2D" path="res://art/ground_shadow.png" id="gs_1"]
-[ext_resource type="Texture2D" path="res://art/anim/shem_walk1.png" id="sw1"]
-[ext_resource type="Texture2D" path="res://art/anim/shem_walk2.png" id="sw2"]
-[ext_resource type="Texture2D" path="res://art/anim/shem_walk3.png" id="sw3"]
-[ext_resource type="Texture2D" path="res://art/anim/shem_walk4.png" id="sw4"]
-[ext_resource type="Texture2D" path="res://art/anim/shem_idle1.png" id="si1"]
-[ext_resource type="Texture2D" path="res://art/anim/shem_idle2.png" id="si2"]
-[ext_resource type="Texture2D" path="res://art/anim/shem_idle3.png" id="si3"]
-[ext_resource type="Texture2D" path="res://art/anim/shem_idle4.png" id="si4"]
-[ext_resource type="Texture2D" path="res://art/anim/shem_kneel.png" id="sk1"]
-[ext_resource type="Texture2D" path="res://art/anim/shem_lying.png" id="sl1"]
+[ext_resource type="Texture2D" path="res://art/shem3d/shem3d_idle1.png" id="s3d_idle1"]
+[ext_resource type="Texture2D" path="res://art/shem3d/shem3d_idle2.png" id="s3d_idle2"]
+[ext_resource type="Texture2D" path="res://art/shem3d/shem3d_idle3.png" id="s3d_idle3"]
+[ext_resource type="Texture2D" path="res://art/shem3d/shem3d_idle4.png" id="s3d_idle4"]
+[ext_resource type="Texture2D" path="res://art/shem3d/shem3d_walk1.png" id="s3d_walk1"]
+[ext_resource type="Texture2D" path="res://art/shem3d/shem3d_walk2.png" id="s3d_walk2"]
+[ext_resource type="Texture2D" path="res://art/shem3d/shem3d_walk3.png" id="s3d_walk3"]
+[ext_resource type="Texture2D" path="res://art/shem3d/shem3d_walk4.png" id="s3d_walk4"]
+[ext_resource type="Texture2D" path="res://art/shem3d/shem3d_up1.png" id="s3d_up1"]
+[ext_resource type="Texture2D" path="res://art/shem3d/shem3d_up2.png" id="s3d_up2"]
+[ext_resource type="Texture2D" path="res://art/shem3d/shem3d_up3.png" id="s3d_up3"]
+[ext_resource type="Texture2D" path="res://art/shem3d/shem3d_up4.png" id="s3d_up4"]
+[ext_resource type="Texture2D" path="res://art/shem3d/shem3d_side1.png" id="s3d_side1"]
+[ext_resource type="Texture2D" path="res://art/shem3d/shem3d_side2.png" id="s3d_side2"]
+[ext_resource type="Texture2D" path="res://art/shem3d/shem3d_side3.png" id="s3d_side3"]
+[ext_resource type="Texture2D" path="res://art/shem3d/shem3d_side4.png" id="s3d_side4"]
+[ext_resource type="Texture2D" path="res://art/shem3d/shem3d_death1.png" id="s3d_death1"]
+[ext_resource type="Texture2D" path="res://art/shem3d/shem3d_throw_down1.png" id="s3d_throw_down1"]
+[ext_resource type="Texture2D" path="res://art/shem3d/shem3d_throw_down2.png" id="s3d_throw_down2"]
+[ext_resource type="Texture2D" path="res://art/shem3d/shem3d_throw_down3.png" id="s3d_throw_down3"]
+[ext_resource type="Texture2D" path="res://art/shem3d/shem3d_throw_down4.png" id="s3d_throw_down4"]
+[ext_resource type="Texture2D" path="res://art/shem3d/shem3d_throw_up1.png" id="s3d_throw_up1"]
+[ext_resource type="Texture2D" path="res://art/shem3d/shem3d_throw_up2.png" id="s3d_throw_up2"]
+[ext_resource type="Texture2D" path="res://art/shem3d/shem3d_throw_up3.png" id="s3d_throw_up3"]
+[ext_resource type="Texture2D" path="res://art/shem3d/shem3d_throw_up4.png" id="s3d_throw_up4"]
+[ext_resource type="Texture2D" path="res://art/shem3d/shem3d_throw_side1.png" id="s3d_throw_side1"]
+[ext_resource type="Texture2D" path="res://art/shem3d/shem3d_throw_side2.png" id="s3d_throw_side2"]
+[ext_resource type="Texture2D" path="res://art/shem3d/shem3d_throw_side3.png" id="s3d_throw_side3"]
+[ext_resource type="Texture2D" path="res://art/shem3d/shem3d_throw_side4.png" id="s3d_throw_side4"]
+[ext_resource type="Texture2D" path="res://art/shem3d/shem3d_death2.png" id="s3d_death2"]
+[ext_resource type="Texture2D" path="res://art/shem3d/shem3d_death3.png" id="s3d_death3"]
+[ext_resource type="Texture2D" path="res://art/shem3d/shem3d_death4.png" id="s3d_death4"]
+[ext_resource type="Texture2D" path="res://art/shem3d/shem3d_throw_down_walk1.png" id="s3d_throw_down_walk1"]
+[ext_resource type="Texture2D" path="res://art/shem3d/shem3d_throw_down_walk2.png" id="s3d_throw_down_walk2"]
+[ext_resource type="Texture2D" path="res://art/shem3d/shem3d_throw_down_walk3.png" id="s3d_throw_down_walk3"]
+[ext_resource type="Texture2D" path="res://art/shem3d/shem3d_throw_down_walk4.png" id="s3d_throw_down_walk4"]
+[ext_resource type="Texture2D" path="res://art/shem3d/shem3d_throw_up_walk1.png" id="s3d_throw_up_walk1"]
+[ext_resource type="Texture2D" path="res://art/shem3d/shem3d_throw_up_walk2.png" id="s3d_throw_up_walk2"]
+[ext_resource type="Texture2D" path="res://art/shem3d/shem3d_throw_up_walk3.png" id="s3d_throw_up_walk3"]
+[ext_resource type="Texture2D" path="res://art/shem3d/shem3d_throw_up_walk4.png" id="s3d_throw_up_walk4"]
+[ext_resource type="Texture2D" path="res://art/shem3d/shem3d_throw_side_walk1.png" id="s3d_throw_side_walk1"]
+[ext_resource type="Texture2D" path="res://art/shem3d/shem3d_throw_side_walk2.png" id="s3d_throw_side_walk2"]
+[ext_resource type="Texture2D" path="res://art/shem3d/shem3d_throw_side_walk3.png" id="s3d_throw_side_walk3"]
+[ext_resource type="Texture2D" path="res://art/shem3d/shem3d_throw_side_walk4.png" id="s3d_throw_side_walk4"]
 
 [sub_resource type="SpriteFrames" id="SpriteFrames_hqtel"]
 animations = [{
 "frames": [{
 "duration": 1.0,
-"texture": ExtResource("2_sweqy")
-}, {
+"texture": ExtResource("s3d_throw_down_walk1")
+},
+{
 "duration": 1.0,
-"texture": ExtResource("3_2hs0m")
+"texture": ExtResource("s3d_throw_down_walk2")
+},
+{
+"duration": 1.0,
+"texture": ExtResource("s3d_throw_down_walk3")
+},
+{
+"duration": 1.0,
+"texture": ExtResource("s3d_throw_down_walk4")
+}],
+"loop": false,
+"name": &"throw_down_walk",
+"speed": 20.0
 }, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("s3d_throw_up_walk1")
+},
+{
+"duration": 1.0,
+"texture": ExtResource("s3d_throw_up_walk2")
+},
+{
+"duration": 1.0,
+"texture": ExtResource("s3d_throw_up_walk3")
+},
+{
+"duration": 1.0,
+"texture": ExtResource("s3d_throw_up_walk4")
+}],
+"loop": false,
+"name": &"throw_up_walk",
+"speed": 20.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("s3d_throw_side_walk1")
+},
+{
+"duration": 1.0,
+"texture": ExtResource("s3d_throw_side_walk2")
+},
+{
+"duration": 1.0,
+"texture": ExtResource("s3d_throw_side_walk3")
+},
+{
+"duration": 1.0,
+"texture": ExtResource("s3d_throw_side_walk4")
+}],
+"loop": false,
+"name": &"throw_side_walk",
+"speed": 20.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("s3d_throw_down1")
+},
+{
+"duration": 1.0,
+"texture": ExtResource("s3d_throw_down2")
+},
+{
+"duration": 1.0,
+"texture": ExtResource("s3d_throw_down3")
+},
+{
+"duration": 1.0,
+"texture": ExtResource("s3d_throw_down4")
+}],
+"loop": false,
+"name": &"throw_down",
+"speed": 20.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("s3d_throw_side1")
+},
+{
+"duration": 1.0,
+"texture": ExtResource("s3d_throw_side2")
+},
+{
+"duration": 1.0,
+"texture": ExtResource("s3d_throw_side3")
+},
+{
+"duration": 1.0,
+"texture": ExtResource("s3d_throw_side4")
+}],
+"loop": false,
+"name": &"throw_side",
+"speed": 20.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("s3d_throw_up1")
+},
+{
+"duration": 1.0,
+"texture": ExtResource("s3d_throw_up2")
+},
+{
+"duration": 1.0,
+"texture": ExtResource("s3d_throw_up3")
+},
+{
+"duration": 1.0,
+"texture": ExtResource("s3d_throw_up4")
+}],
+"loop": false,
+"name": &"throw_up",
+"speed": 20.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("s3d_death1")
+},
+{
+"duration": 1.0,
+"texture": ExtResource("s3d_death2")
+},
+{
 "duration": 1.5,
-"texture": ExtResource("sk1")
-}, {
+"texture": ExtResource("s3d_death3")
+},
+{
 "duration": 5.0,
-"texture": ExtResource("sl1")
+"texture": ExtResource("s3d_death4")
 }],
 "loop": false,
 "name": &"death",
@@ -39,33 +196,59 @@ animations = [{
 }, {
 "frames": [{
 "duration": 1.0,
-"texture": ExtResource("si1")
-}, {
+"texture": ExtResource("s3d_idle1")
+},
+{
 "duration": 1.0,
-"texture": ExtResource("si2")
-}, {
+"texture": ExtResource("s3d_idle2")
+},
+{
 "duration": 1.0,
-"texture": ExtResource("si3")
-}, {
+"texture": ExtResource("s3d_idle3")
+},
+{
 "duration": 1.0,
-"texture": ExtResource("si4")
+"texture": ExtResource("s3d_idle4")
 }],
 "loop": true,
 "name": &"idle",
-"speed": 3.0
+"speed": 4.0
 }, {
 "frames": [{
 "duration": 1.0,
-"texture": ExtResource("sw1")
-}, {
+"texture": ExtResource("s3d_side1")
+},
+{
 "duration": 1.0,
-"texture": ExtResource("sw2")
-}, {
+"texture": ExtResource("s3d_side2")
+},
+{
 "duration": 1.0,
-"texture": ExtResource("sw3")
-}, {
+"texture": ExtResource("s3d_side3")
+},
+{
 "duration": 1.0,
-"texture": ExtResource("sw4")
+"texture": ExtResource("s3d_side4")
+}],
+"loop": true,
+"name": &"side",
+"speed": 8.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("s3d_up1")
+},
+{
+"duration": 1.0,
+"texture": ExtResource("s3d_up2")
+},
+{
+"duration": 1.0,
+"texture": ExtResource("s3d_up3")
+},
+{
+"duration": 1.0,
+"texture": ExtResource("s3d_up4")
 }],
 "loop": true,
 "name": &"up",
@@ -73,16 +256,19 @@ animations = [{
 }, {
 "frames": [{
 "duration": 1.0,
-"texture": ExtResource("sw1")
-}, {
+"texture": ExtResource("s3d_walk1")
+},
+{
 "duration": 1.0,
-"texture": ExtResource("sw2")
-}, {
+"texture": ExtResource("s3d_walk2")
+},
+{
 "duration": 1.0,
-"texture": ExtResource("sw3")
-}, {
+"texture": ExtResource("s3d_walk3")
+},
+{
 "duration": 1.0,
-"texture": ExtResource("sw4")
+"texture": ExtResource("s3d_walk4")
 }],
 "loop": true,
 "name": &"walk",
@@ -105,18 +291,19 @@ metadata/_edit_group_ = true
 [node name="GroundShadow" type="Sprite2D" parent="."]
 z_index = -1
 position = Vector2(0, 0)
-scale = Vector2(1.0, 1.0)
+scale = Vector2(0.6, 0.6)
 texture = ExtResource("gs_1")
 
 [node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=439125855]
-position = Vector2(0, -28)
-scale = Vector2(0.75, 0.75)
+texture_filter = 1
+position = Vector2(0, -26)
+scale = Vector2(1, 1)
 sprite_frames = SubResource("SpriteFrames_hqtel")
 animation = &"idle"
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1141599638]
-position = Vector2(0, -28)
-scale = Vector2(0.75, 0.75)
+position = Vector2(0, -24)
+scale = Vector2(0.7, 0.7)
 shape = SubResource("CapsuleShape2D_sweqy")
 
 [node name="DamageCooldownTimer" type="Timer" parent="." unique_id=1283715562]
@@ -134,7 +321,7 @@ amount = 10
 lifetime = 0.45
 local_coords = false
 emission_shape = 3
-emission_rect_extents = Vector2(14, 2)
+emission_rect_extents = Vector2(12, 2)
 direction = Vector2(0, -1)
 spread = 60.0
 gravity = Vector2(0, 40)
