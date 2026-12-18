@@ -1,18 +1,29 @@
 extends CharacterBody2D
 
 const Effects = preload("res://effects/effects.gd")
+const Sfx = preload("res://sfx/sfx.gd")
+const HIT_FLASH = preload("res://effects/hit_flash.gdshader")
+const GROWLS = ["shadow_growl1", "shadow_growl2", "shadow_growl3"]
 
 @export var speed := 120
 @export var hp := 2
 
 var player = null
 var landed := false
+var growl_timer := randf_range(2.0, 8.0)
+var knockback := Vector2.ZERO   # push from being hit, fades out quickly
 
 func _ready():
 	# Animation
 	var mob_types = Array($AnimatedSprite2D.sprite_frames.get_animation_names())
 	$AnimatedSprite2D.animation = mob_types[randi() % mob_types.size()]
 	$AnimatedSprite2D.play()
+
+	# its own copy of the flash shader, so only this shadow lights up when hit
+	var flash_mat = ShaderMaterial.new()
+	flash_mat.shader = HIT_FLASH
+	flash_mat.set_shader_parameter("flash_color", Color(0.95, 0.9, 1.0))
+	$AnimatedSprite2D.material = flash_mat
 
 	# Groups
 	add_to_group("enemies")
@@ -28,13 +39,20 @@ func _physics_process(delta):
 	if player == null or not landed:
 		return
 
+	# now and then a shadow growls (only one at a time across all shadows)
+	growl_timer -= delta
+	if growl_timer <= 0:
+		growl_timer = randf_range(6.0, 14.0)
+		Sfx.play_random(self, GROWLS, "shadow_growl", 2500)
+
 	# SIMPLE DIRECT MOVEMENT (no navigation)
 	var direction = (player.global_position - global_position)
 
 	if direction.length() < 1:
 		return
 
-	velocity = direction.normalized() * speed
+	velocity = direction.normalized() * speed + knockback
+	knockback = knockback.move_toward(Vector2.ZERO, 1500 * delta)
 	move_and_slide()
 
 	# lean into the direction it's moving
@@ -46,10 +64,13 @@ func take_damage(amount := 1):
 
 	if hp <= 0:
 		die()
+	else:
+		Sfx.play(self, "shadow_hit")
 
 func die():
 	get_tree().call_group("game", "on_enemy_killed")
 	Effects.shadow_puff(get_parent(), global_position)
+	Sfx.play(self, "shadow_die", 0.15)
 	queue_free()
 
 
@@ -79,6 +100,9 @@ func _on_landed():
 	$CollisionShape2D.disabled = false
 	$Trail.emitting = true
 	squash()
+	Sfx.play(self, "shadow_land", 0.15)
+	if randf() < 0.3:
+		Sfx.play_random(self, GROWLS, "shadow_growl", 2500)
 
 
 # quick squash-and-stretch, used on landing
@@ -90,7 +114,14 @@ func squash():
 		.set_trans(Tween.TRANS_BACK).set_ease(Tween.EASE_OUT)
 
 
+# Hit: the shadow flashes pale, gets knocked back a little, squashes,
+# and some pale sparks fly off it.
 func flash():
 	var sprite = $AnimatedSprite2D
-	sprite.modulate = Color(1, 0.35, 0.35)
-	create_tween().tween_property(sprite, "modulate", Color.WHITE, 0.15)
+	sprite.material.set_shader_parameter("amount", 1.0)
+	create_tween().tween_method(func(a): sprite.material.set_shader_parameter("amount", a), 1.0, 0.0, 0.18)
+
+	if player:
+		knockback = (global_position - player.global_position).normalized() * 380.0
+	squash()
+	Effects.burst(get_parent(), global_position + Vector2(0, -28), Color(0.85, 0.8, 0.95), 8, 110.0)
